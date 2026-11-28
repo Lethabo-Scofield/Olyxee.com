@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Briefcase, Building2, CalendarDays, Download, FileText, Quote, Sparkles, UserRound } from "lucide-react";
+import { parseBullets, parseSkills } from "@/lib/verify-text";
+import { getPublicAvatar } from "@/lib/verify-profile";
 import ShareButton from "./share-button";
 
 export const dynamic = "force-dynamic";
@@ -161,27 +164,12 @@ function asText(value: unknown): string | null {
 function formatCredentialDate(d: string): string {
   const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00Z` : d);
   if (isNaN(parsed.getTime())) return d;
-  return parsed.toLocaleDateString("en-US", {
+  return parsed.toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
     timeZone: "UTC",
   });
-}
-
-/** Splits a newline-separated field into bullet items. */
-function splitLines(value: string): string[] {
-  return value
-    .split(/\r?\n/)
-    .map((s) => s.trim().replace(/^[-•*]\s*/, ""))
-    .filter(Boolean);
-}
-
-function splitList(value: string): string[] {
-  return value
-    .split(/\r?\n|,(?![^(]*\))/)
-    .map((s) => s.trim().replace(/^[-•*]\s*/, ""))
-    .filter(Boolean);
 }
 
 export default async function VerifyCredentialPage({
@@ -191,15 +179,21 @@ export default async function VerifyCredentialPage({
 }) {
   const { slug } = await params;
   const result = await fetchCredential(slug);
+  const avatarUrl =
+    result.state === "verified"
+      ? await getPublicAvatar(
+          ADMIN_API_BASE_URL,
+          `${result.data.credentialNumber}-${result.token}`
+        )
+      : null;
 
   return (
-    <div className="verify-page min-h-[100dvh] overflow-hidden bg-[#f5f0e8] text-[#172123]">
-      <div className="pointer-events-none fixed inset-0 opacity-40 [background-image:radial-gradient(#c9a875_0.7px,transparent_0.7px)] [background-size:18px_18px]" />
-      <main className="relative mx-auto w-full max-w-[1060px] px-5 pb-12 pt-5 sm:px-8 sm:pt-8">
-        <header className="mb-14 flex items-center justify-between border-b border-[#172123]/10 pb-5 sm:mb-20">
+    <div className="verify-page min-h-[100dvh] bg-[#f5f5f7] text-gray-900">
+      <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10">
+        <header className="mb-6 flex items-center justify-between gap-4 px-1">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-sm text-[#172123] outline-none transition-opacity hover:opacity-75 focus-visible:ring-2 focus-visible:ring-[#b68b50]"
+            className="flex items-center gap-2.5 rounded-lg outline-none transition-opacity hover:opacity-75 focus-visible:ring-2 focus-visible:ring-blue-500"
             aria-label="Olyxee home"
           >
             <Image
@@ -210,17 +204,15 @@ export default async function VerifyCredentialPage({
               unoptimized
               className="h-8 w-8 select-none"
             />
-            <span className="text-xs font-semibold uppercase tracking-[0.28em]">
-              Olyxee
-            </span>
+            <span className="text-sm font-semibold tracking-tight">Olyxee Credentials</span>
           </Link>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b716c]">
-            Credential registry
+          <span className="text-right text-[11px] font-medium uppercase tracking-[0.12em] text-gray-500">
+            Public verification
           </span>
         </header>
 
         {result.state === "verified" && (
-          <VerifiedView data={result.data} token={result.token} />
+          <VerifiedView data={result.data} token={result.token} avatarUrl={avatarUrl} />
         )}
         {result.state === "invalid" && (
           <StatusCard
@@ -252,8 +244,8 @@ export default async function VerifyCredentialPage({
           />
         )}
 
-        <p className="mt-16 text-center text-xs tracking-wide text-[#6b716c]">
-          For verification inquiries, contact the Olyxee team.
+        <p className="mt-8 text-center text-xs text-gray-500">
+          Official credential record · Olyxee (Pty) Ltd. For verification inquiries, contact the Olyxee team.
         </p>
       </main>
     </div>
@@ -261,330 +253,230 @@ export default async function VerifyCredentialPage({
 }
 
 const SKILL_CHIP_COLORS = [
-  { border: "border-[#b68b50]/45", bg: "bg-[#d4ad71]/15", text: "text-[#81623a]" },
-  { border: "border-[#4f8371]/45", bg: "bg-[#7fb5a3]/15", text: "text-[#315b4e]" },
-  { border: "border-[#a35c5c]/45", bg: "bg-[#c98f8f]/15", text: "text-[#7d4040]" },
-  { border: "border-[#5c7aa3]/45", bg: "bg-[#8fa8c9]/15", text: "text-[#3f5674]" },
-  { border: "border-[#7f68a3]/45", bg: "bg-[#b39fc9]/15", text: "text-[#59477a]" },
-  { border: "border-[#a3905c]/45", bg: "bg-[#c9b98f]/15", text: "text-[#6e5f37]" },
+  "bg-sky-50 text-sky-800 ring-sky-200",
+  "bg-violet-50 text-violet-800 ring-violet-200",
+  "bg-amber-50 text-amber-800 ring-amber-200",
+  "bg-rose-50 text-rose-800 ring-rose-200",
+  "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  "bg-indigo-50 text-indigo-800 ring-indigo-200",
+  "bg-teal-50 text-teal-800 ring-teal-200",
+  "bg-fuchsia-50 text-fuchsia-800 ring-fuchsia-200",
+  "bg-orange-50 text-orange-800 ring-orange-200",
+  "bg-cyan-50 text-cyan-800 ring-cyan-200",
+  "bg-lime-50 text-lime-800 ring-lime-200",
+  "bg-pink-50 text-pink-800 ring-pink-200",
 ];
+
+const ACTION_BUTTON =
+  "inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2.5 text-[13px] font-medium text-gray-800 transition-colors hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
 
 function VerifiedView({
   data,
   token,
+  avatarUrl,
 }: {
   data: VerifiedCredential;
   token: string;
+  avatarUrl: string | null;
 }) {
-  const encodedToken = encodeURIComponent(token);
-  const certificateDownloadUrl = `${ADMIN_API_BASE_URL}/api/public/credentials/${encodedToken}/certificate?download=1`;
-  const letterDownloadUrl = `${ADMIN_API_BASE_URL}/api/public/credentials/${encodedToken}/letter?download=1`;
-  const certificatePreviewUrl = `${ADMIN_API_BASE_URL}/api/public/credentials/${encodedToken}/certificate`;
-  const skillsText = asText(data.skillsDemonstrated);
-  const skills = skillsText ? splitList(skillsText) : [];
-  const hasCertificatePdf = hasDocument(data, "certificate", data.hasCertificatePdf);
+  const documentBaseUrl = `${ADMIN_API_BASE_URL}/api/public/credentials/${encodeURIComponent(token)}`;
+  const hasCertificatePdf = hasDocument(data, "certificatepdf", data.hasCertificatePdf);
   const hasLetterPdf = hasDocument(data, "letter", data.hasLetterPdf);
-  const hasDownloads = hasCertificatePdf || hasLetterPdf;
+  const hasPreview = hasDocument(data, "preview", data.hasCertificatePreview);
 
-  const projects = asText(data.projectsCompleted)
-    ? splitLines(data.projectsCompleted!)
-    : [];
-  const responsibilities = asText(data.responsibilities)
-    ? splitLines(data.responsibilities!)
-    : [];
-  const publicRecommendation = asText(data.publicRecommendation);
-  const founderRecommendation = asText(data.founderRecommendation);
-  const managerRecommendation = asText(data.managerRecommendation);
-  const supervisorName = asText(data.supervisorName);
+  const skills = parseSkills(data.skillsDemonstrated);
+  const projects = parseBullets(data.projectsCompleted);
+  const responsibilities = parseBullets(data.responsibilities);
 
   const position = asText(data.position);
   const department = asText(data.department);
   const programme = asText(data.programmeTitle);
-  const startDate = asText(data.startDate);
-  const completionDate = asText(data.completionDate);
-  const credentialNumber = asText(data.credentialNumber);
   const issueDate = asText(data.issueDate);
+  const supervisorName = asText(data.supervisorName);
+  const internshipDates = [asText(data.startDate), asText(data.completionDate)]
+    .filter((d): d is string => d !== null)
+    .map(formatCredentialDate)
+    .join(" – ");
 
-  const details: { label: string; value: string }[] = [];
-  if (position) details.push({ label: "Job role", value: position });
-  if (department) details.push({ label: "Department", value: department });
-  if (programme) details.push({ label: "Programme", value: programme });
-  if (startDate) details.push({ label: "Start date", value: formatCredentialDate(startDate) });
-  if (completionDate) details.push({ label: "Completion date", value: formatCredentialDate(completionDate) });
-  if (supervisorName) details.push({ label: "Supervisor", value: supervisorName });
-  if (credentialNumber) details.push({ label: "Certificate number", value: credentialNumber });
-  if (issueDate) details.push({ label: "Issue date", value: formatCredentialDate(issueDate) });
-
-  let sectionNum = 0;
-  const nextNum = () => String(++sectionNum).padStart(2, "0");
-  const detailsNum = details.length > 0 ? nextNum() : "";
-  const previewNum = data.hasCertificatePreview ? nextNum() : "";
-  const downloadsNum = hasDownloads ? nextNum() : "";
-  const projectsNum = projects.length > 0 ? nextNum() : "";
-  const responsibilitiesNum = responsibilities.length > 0 ? nextNum() : "";
-  const skillsNum = skills.length > 0 ? nextNum() : "";
-  const recommendationsNum =
-    publicRecommendation || founderRecommendation || managerRecommendation
-      ? nextNum()
-      : "";
+  const recommendations = [
+    {
+      heading: "Recommendation",
+      text: asText(data.publicRecommendation),
+      byline: [supervisorName, "Olyxee"],
+    },
+    {
+      heading: "Founder recommendation",
+      text: asText(data.founderRecommendation),
+      byline: [asText(data.founderName), asText(data.founderTitle)],
+    },
+    {
+      heading: "Manager recommendation",
+      text: asText(data.managerRecommendation),
+      byline: [asText(data.managerName), asText(data.managerTitle)],
+    },
+  ].filter((r) => r.text);
 
   return (
-    <div className="animate-[verify-reveal_700ms_ease-out_both]">
-      {/* Verification status */}
-      <section className="relative overflow-hidden border border-[#d4ad71]/45 bg-white px-6 py-8 text-[#172123] shadow-[0_24px_80px_rgba(23,33,35,0.1)] sm:px-12 sm:py-11">
-        <div className="absolute right-0 top-0 h-40 w-40 translate-x-1/3 -translate-y-1/3 rounded-full border border-[#b68b50]/30" />
-        <div className="absolute bottom-0 left-0 h-px w-2/3 bg-[#b68b50]" />
-        <div className="relative flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-5">
-            <div className="hidden shrink-0 sm:block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/olyxee-corporate-seal-transparent.png"
-                alt="Olyxee corporate seal"
-                className="h-20 w-20 object-contain"
-              />
-            </div>
-            <div>
-              <div className="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#81623a]">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#315b4e] text-[#f5f0e8]">
-                  <CheckIcon />
-                </span>
-                Authentic record
-              </div>
-              <h1 className="max-w-xl text-3xl font-medium tracking-[-0.04em] sm:text-5xl">
-                Credential verified
-              </h1>
-              <h2 className="mt-5 text-xl font-medium tracking-[-0.025em] sm:text-2xl">
-                {data.fullName}
-              </h2>
-              <p className="mt-3 font-mono text-xs tracking-[0.14em] text-[#6b716c]">
-                {data.credentialNumber}
-              </p>
-              <p className="mt-6 inline-flex items-center gap-2 border-l-2 border-[#315b4e] pl-3 text-sm font-semibold text-[#315b4e]">
-                <span className="h-2 w-2 rounded-full bg-[#315b4e]" />
-                Verified — this credential was issued by Olyxee (Pty) Ltd
-              </p>
-            </div>
+    <div className="animate-[verify-reveal_700ms_ease-out_both] space-y-4">
+      {/* Profile */}
+      <section className="rounded-[30px] border border-gray-200/70 bg-white p-6 shadow-[0_16px_50px_rgba(0,0,0,0.07)] sm:p-9">
+        <div className="flex flex-col items-center text-center">
+          <div className="grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-gray-100 ring-4 ring-gray-100">
+            {avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={avatarUrl} alt={`${data.fullName} profile`} className="h-full w-full object-cover" />
+            ) : (
+              <UserRound className="h-11 w-11 text-gray-400" aria-hidden />
+            )}
           </div>
-          <ShareButton />
+          <h1 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-gray-950 sm:text-[32px]">
+            {data.fullName}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/verified-badge.png"
+              alt="Verified credential"
+              width={36}
+              height={36}
+              className="ml-2 inline-block h-8 w-8 object-contain align-[-0.15em] sm:h-9 sm:w-9"
+            />
+          </h1>
+          {programme && <p className="mt-1.5 text-[15px] text-gray-600">{programme}</p>}
+          <p className="mt-1 font-mono text-[12.5px] text-gray-500">{data.credentialNumber}</p>
+
+          <dl className="mt-5 flex flex-col items-center gap-2.5 text-[13px] text-gray-700 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
+            {(position || department) && (
+              <div className="flex items-center gap-1.5">
+                <Briefcase size={15} className="shrink-0 text-gray-400" aria-hidden />
+                <dt className="sr-only">Position and department</dt>
+                <dd>
+                  {position && <span className="font-medium text-gray-900">{position}</span>}
+                  {position && department && <span className="text-gray-400"> · </span>}
+                  {department && <span className="text-gray-600">{department}</span>}
+                </dd>
+              </div>
+            )}
+            {internshipDates && (
+              <div className="flex items-center gap-1.5">
+                <CalendarDays size={15} className="shrink-0 text-gray-400" aria-hidden />
+                <dt className="sr-only">Internship start and completion dates</dt>
+                <dd>{internshipDates}</dd>
+              </div>
+            )}
+            {issueDate && (
+              <div className="flex items-center gap-1.5">
+                <Building2 size={15} className="shrink-0 text-gray-400" aria-hidden />
+                <dt className="sr-only">Issue date</dt>
+                <dd>Issued {formatCredentialDate(issueDate)}</dd>
+              </div>
+            )}
+            {supervisorName && (
+              <div className="flex items-center gap-1.5">
+                <UserRound size={15} className="shrink-0 text-gray-400" aria-hidden />
+                <dt className="text-gray-500">Supervisor</dt>
+                <dd>{supervisorName}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        {hasPreview && (
+          <a
+            href={`${documentBaseUrl}/certificate?download=1`}
+            className="mt-7 block overflow-hidden rounded-xl border border-gray-200 shadow-sm transition-shadow hover:shadow-md"
+            title="Download the certificate PDF"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${documentBaseUrl}/certificate-preview`}
+              alt={`Certificate for ${data.fullName}`}
+              className="h-auto w-full bg-gray-50"
+            />
+          </a>
+        )}
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {hasCertificatePdf && (
+            <a href={`${documentBaseUrl}/certificate?download=1`} className={ACTION_BUTTON}>
+              <Download size={15} aria-hidden /> Certificate PDF
+            </a>
+          )}
+          {hasLetterPdf && (
+            <a href={`${documentBaseUrl}/letter?download=1`} className={ACTION_BUTTON}>
+              <Download size={15} aria-hidden /> Recommendation letter PDF
+            </a>
+          )}
+          <ShareButton className={ACTION_BUTTON} />
         </div>
       </section>
 
-      <div className="space-y-12 py-10 sm:py-14">
-        {/* Credential details */}
-        {details.length > 0 && (
-          <section>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[#b68b50]">{detailsNum}</span>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-                Credential details
-              </h2>
-            </div>
-            <dl className="grid gap-px border border-[#172123]/15 bg-[#172123]/15 sm:grid-cols-2">
-              {details.map(({ label, value }) => (
-                <div key={label} className="bg-white px-5 py-4">
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6b716c]">
-                    {label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-medium text-[#172123]">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+      {skills.length > 0 && (
+        <Card title="Skills demonstrated" icon={<Sparkles size={16} aria-hidden />}>
+          <ul className="flex flex-wrap gap-2">
+            {skills.map((skill, i) => (
+              <li
+                key={skill}
+                className={`rounded-full px-3 py-1 text-[13px] font-medium ring-1 ring-inset ${SKILL_CHIP_COLORS[i % SKILL_CHIP_COLORS.length]}`}
+              >
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
 
-        {/* Certificate preview */}
-        {data.hasCertificatePreview && (
-          <section>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[#b68b50]">{previewNum}</span>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-                Certificate preview
-              </h2>
-            </div>
-            <div className="border border-[#172123]/15 bg-white p-2 shadow-[0_18px_60px_rgba(23,33,35,0.1)] sm:p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={certificatePreviewUrl}
-                alt={`Certificate for ${data.fullName}`}
-                className="h-auto w-full object-contain"
-              />
-            </div>
-          </section>
-        )}
+      {(projects.length > 0 || responsibilities.length > 0) && (
+        <Card title="Projects & responsibilities" icon={<FileText size={16} aria-hidden />}>
+          <div className="space-y-5">
+            {projects.length > 0 && <BulletList title="Projects" items={projects} />}
+            {responsibilities.length > 0 && (
+              <BulletList title="Responsibilities" items={responsibilities} />
+            )}
+          </div>
+        </Card>
+      )}
 
-        {/* Document downloads */}
-        {hasDownloads && (
-          <section>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[#b68b50]">{downloadsNum}</span>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-                Official documents
-              </h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {hasCertificatePdf && (
-                <a
-                  href={certificateDownloadUrl}
-                  className="group inline-flex items-center justify-between border border-[#d4ad71] bg-[#d4ad71] px-5 py-4 text-sm font-semibold text-[#172123] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172123] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f0e8]"
-                >
-                  <span>Certificate PDF</span>
-                  <DownloadIcon />
-                </a>
-              )}
-              {hasLetterPdf && (
-                <a
-                  href={letterDownloadUrl}
-                  className="group inline-flex items-center justify-between border border-[#172123]/30 bg-transparent px-5 py-4 text-sm font-semibold text-[#172123] transition-colors hover:border-[#b68b50] hover:text-[#81623a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#172123] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f0e8]"
-                >
-                  <span>Recommendation letter PDF</span>
-                  <DownloadIcon />
-                </a>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* Projects completed */}
-        {projects.length > 0 && (
-          <BulletSection num={projectsNum} title="Projects completed" items={projects} />
-        )}
-
-        {/* Responsibilities */}
-        {responsibilities.length > 0 && (
-          <BulletSection num={responsibilitiesNum} title="Responsibilities" items={responsibilities} />
-        )}
-
-        {/* Skills demonstrated */}
-        {skills.length > 0 && (
-          <section>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[#b68b50]">{skillsNum}</span>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-                Skills demonstrated
-              </h2>
-            </div>
-            <ul className="flex flex-wrap gap-2">
-              {skills.map((skill, i) => {
-                const c = SKILL_CHIP_COLORS[i % SKILL_CHIP_COLORS.length];
-                return (
-                  <li
-                    key={i}
-                    className={`border px-3 py-2 text-sm ${c.border} ${c.bg} ${c.text}`}
-                  >
-                    {skill}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-
-        {/* Recommendations */}
-        {(publicRecommendation || founderRecommendation || managerRecommendation) && (
-          <section>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-mono text-[10px] text-[#b68b50]">{recommendationsNum}</span>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-                Recommendations
-              </h2>
-            </div>
-            <div className="space-y-3">
-              {publicRecommendation && (
-                <RecommendationCard
-                  text={publicRecommendation}
-                  name={asText(data.supervisorName) ?? undefined}
-                  title="Olyxee"
-                />
-              )}
-              {founderRecommendation && (
-                <RecommendationCard
-                  text={founderRecommendation}
-                  name={asText(data.founderName) ?? undefined}
-                  title={asText(data.founderTitle) ?? "Founder"}
-                />
-              )}
-              {managerRecommendation && (
-                <RecommendationCard
-                  text={managerRecommendation}
-                  name={asText(data.managerName) ?? undefined}
-                  title={asText(data.managerTitle) ?? "Manager"}
-                />
-              )}
-            </div>
-          </section>
-        )}
-      </div>
+      {recommendations.map((r) => (
+        <Card key={r.heading} title={r.heading} icon={<Quote size={16} aria-hidden />}>
+          <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-gray-800">{r.text}</p>
+          <p className="mt-3 text-[13px] font-medium text-gray-500">
+            {r.byline.filter(Boolean).join(" · ") || "Olyxee (Pty) Ltd"}
+          </p>
+        </Card>
+      ))}
     </div>
   );
 }
 
-function BulletSection({
-  num,
+function Card({
   title,
-  items,
+  icon,
+  children,
 }: {
-  num: string;
   title: string;
-  items: string[];
+  icon: React.ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <section>
-      <div className="mb-4 flex items-center gap-3">
-        <span className="font-mono text-[10px] text-[#b68b50]">{num}</span>
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#172123]">
-          {title}
-        </h2>
+    <section className="rounded-[24px] border border-gray-200/70 bg-white p-6 shadow-[0_8px_28px_rgba(0,0,0,0.04)]">
+      <div className="mb-3 flex items-center gap-2 text-gray-500">
+        {icon}
+        <h2 className="text-[13px] font-semibold uppercase tracking-wide">{title}</h2>
       </div>
-      <ul className="space-y-2 border border-[#172123]/15 bg-white px-6 py-5">
-        {items.map((item, i) => (
-          <li key={i} className="flex items-start gap-3 text-sm leading-6 text-[#172123]">
-            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b68b50]" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      {children}
     </section>
   );
 }
 
-function RecommendationCard({
-  text,
-  name,
-  title,
-}: {
-  text: string;
-  name?: string;
-  title?: string;
-}) {
+function BulletList({ title, items }: { title: string; items: string[] }) {
   return (
-    <blockquote className="border border-[#172123]/15 bg-white px-6 py-5">
-      <p className="text-sm leading-7 text-[#172123]">{text}</p>
-      {(name || title) && (
-        <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#6b716c]">
-          {[name, title].filter(Boolean).join(", ")}
-        </footer>
-      )}
-    </blockquote>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
-      <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
-    </svg>
+    <div>
+      <h3 className="mb-1.5 text-[12px] font-semibold uppercase tracking-wide text-gray-500">{title}</h3>
+      <ul className="list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-gray-800 marker:text-gray-400">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -604,7 +496,7 @@ function StatusCard({
   }[tone];
 
   return (
-    <section className="animate-[verify-reveal_700ms_ease-out_both] border border-[#172123]/15 bg-white px-6 py-12 shadow-[0_24px_80px_rgba(23,33,35,0.08)] sm:px-16 sm:py-16">
+    <section className="animate-[verify-reveal_700ms_ease-out_both] rounded-[30px] border border-gray-200/70 bg-white px-6 py-12 shadow-[0_16px_50px_rgba(0,0,0,0.07)] sm:px-12">
       <div className="max-w-xl">
         <div className="mb-10 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em]" style={{ color: styles.accent }}>
           <span className="grid h-8 w-8 place-items-center border" style={{ borderColor: styles.accent }}>
