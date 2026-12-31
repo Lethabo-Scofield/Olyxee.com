@@ -189,7 +189,7 @@ const InternshipsPage: FC = () => {
 
   return (
     <div className="min-h-[100dvh] bg-white text-neutral-900">
-      <SEO title="Internships · Careers" description="Apply for an unpaid internship at Olyxee, an AI research company working toward the future of intelligent computing." path="/careers/internships" keywords={["Olyxee internships", "AI research internship", "unpaid internship", "AI internship South Africa", "machine learning internship"]} />
+      <SEO title="Internships · Careers" description="Apply for a Technical Staff Intern or Sales Intern opening at Olyxee." path="/careers/internships" keywords={["Olyxee internships", "AI research internship", "unpaid internship", "Technical Staff Intern", "Sales Intern"]} />
       <Header />
       <main className="pb-24 pt-20 sm:pb-32">
         <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-10">
@@ -297,7 +297,7 @@ const InternshipsPage: FC = () => {
                   {router.isReady && requestedRole && !internshipRoles.some((role) => role.slug === requestedRole) && <p className="mt-2 text-sm text-neutral-600">That role link isn&apos;t available. Please choose from the current internships.</p>}
                 </div>
                 )}
-                <div className="sm:col-span-2"><label htmlFor="portfolio" className={labelClass}>Link to your work <span aria-hidden="true">*</span></label><p className="mb-2 text-xs leading-5 text-neutral-500">LinkedIn, GitHub, portfolio, or CV are all welcome.</p><input id="portfolio" ref={(node) => { fields.current.portfolio = node; }} required aria-required="true" type="url" autoComplete="url" inputMode="url" value={portfolio} onChange={(e) => setValue("portfolio", setPortfolio, e.target.value)} className={inputClass} placeholder="https://" aria-invalid={!!fieldErrors.portfolio} aria-describedby={fieldErrors.portfolio ? "portfolio-error" : undefined} />{fieldError("portfolio")}</div>
+                <div className="sm:col-span-2"><label htmlFor="portfolio" className={labelClass}>Link to your work <span aria-hidden="true">*</span></label><p className="mb-2 text-xs leading-5 text-neutral-500">A CV, LinkedIn profile or link to relevant work is welcome.</p><input id="portfolio" ref={(node) => { fields.current.portfolio = node; }} required aria-required="true" type="url" autoComplete="url" inputMode="url" value={portfolio} onChange={(e) => setValue("portfolio", setPortfolio, e.target.value)} className={inputClass} placeholder="https://" aria-invalid={!!fieldErrors.portfolio} aria-describedby={fieldErrors.portfolio ? "portfolio-error" : undefined} />{fieldError("portfolio")}</div>
                 <p className="sm:col-span-2 mt-2 border-t border-neutral-200 pt-6 text-xs font-mono uppercase tracking-[0.18em] text-neutral-500">Optional</p>
                 <div className="relative sm:col-span-2">
                   <label htmlFor="school" className={labelClass}>School you attend or attended <span className="text-xs font-normal text-neutral-500">(optional)</span></label>
@@ -400,7 +400,7 @@ const InternshipsPage: FC = () => {
                     </ul>
                   )}
                 </div>
-                <div className="sm:col-span-2"><label htmlFor="why" className={labelClass}>Anything you&apos;d like us to know? <span className="text-xs font-normal text-neutral-500">(optional)</span></label><textarea id="why" value={why} onChange={(e) => setWhy(e.target.value)} className={`${inputClass} resize-y`} rows={4} placeholder="What you hope to learn, or something you’ve built that you’re proud of." /></div>
+                <div className="sm:col-span-2"><label htmlFor="why" className={labelClass}>Anything you&apos;d like us to know? <span className="text-xs font-normal text-neutral-500">(optional)</span></label><textarea id="why" value={why} onChange={(e) => setWhy(e.target.value)} className={`${inputClass} resize-y`} rows={4} placeholder={selectedRole?.slug === "sales-intern" ? "Tell us about a time you researched an opportunity or reached out to a prospective customer." : "Tell us about a technical problem you worked on and what you learned."} /></div>
               </div>
               {error && (
                 <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800" role="alert">

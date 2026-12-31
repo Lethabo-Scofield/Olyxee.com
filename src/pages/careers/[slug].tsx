@@ -176,10 +176,10 @@ const PaidRolePage: FC<Props> = ({ role }) => {
       <SEO title={`${role.title} · Careers`} description={role.description} path={`/careers/${role.slug}`} keywords={[role.title, "Olyxee careers", "AI infrastructure jobs", role.team]} jsonLd={{
         "@context": "https://schema.org", "@type": "JobPosting", title: role.title,
         description: `${role.description}\n\nResponsibilities:\n- ${role.responsibilities.join("\n- ")}\n\nRequirements:\n- ${role.requirements.join("\n- ")}`,
-        datePosted: "2026-01-01", validThrough: "2026-12-31", employmentType: "FULL_TIME",
+        identifier: { "@type": "PropertyValue", name: "Olyxee", value: role.slug },
+        employmentType: "FULL_TIME",
         hiringOrganization: { "@type": "Organization", name: "Olyxee", sameAs: "https://olyxee.com", logo: "https://olyxee.com/Logo/Olyxee_Logo.png" },
-        jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: role.location.includes("Johannesburg") ? "Johannesburg" : undefined, addressCountry: "ZA" } },
-        jobLocationType: role.location.toLowerCase().includes("remote") ? "TELECOMMUTE" : undefined,
+        jobLocationType: role.location === "Remote" ? "TELECOMMUTE" : undefined,
         industry: "Artificial Intelligence", occupationalCategory: role.team, url: `https://olyxee.com/careers/${role.slug}`,
       }} />
       <Header />
@@ -193,7 +193,7 @@ const PaidRolePage: FC<Props> = ({ role }) => {
               <p className="max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">{role.description}</p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-600">
                 <span className="inline-flex items-center gap-2"><Briefcase className="h-4 w-4 text-neutral-900" />{role.team}</span>
-                <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-neutral-900" />{role.location}</span>
+                {role.location && <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-neutral-900" />{role.location}</span>}
                 {role.level && <span>{role.level}</span>}
               </div>
             </div>

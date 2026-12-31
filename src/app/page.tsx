@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo, type ReactNode, type RefObject } from "react";
+import { useState, useEffect, useRef, useMemo, type RefObject } from "react";
 import Header from '../components/header';
 import Footer from '../components/footer';
 
-import FutureComputingSimulation from "../components/FutureComputingSimulation";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, PackageCheck, MapPin, Bell } from "lucide-react";
 
 
@@ -144,7 +143,6 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <ResearchAreas />
-        <EvolutionOfComputing />
         <OrgniSection />
         <LatestReleaseSection />
         <AboutSection />
@@ -362,68 +360,6 @@ function ResearchAreas() {
             Beyond today&rsquo;s approaches to <span className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent">artificial intelligence.</span>
           </h2>
         </motion.div>
-      </div>
-    </section>
-  );
-}
-
-const VISION_PARAGRAPHS: ReactNode[] = [
-  <>Olyxee is an <span className="text-blue-600">artificial intelligence research company</span> advancing intelligent computing for the world.</>,
-  <>We investigate the <span className="text-violet-600">mathematical principles</span> and <span className="text-teal-600">computational architectures</span> that could enable machines to reason, learn, adapt and operate reliably.</>,
-  <>Our multidisciplinary team works on <span className="text-pink-600">machine intelligence</span>, neuro-symbolic computation and autonomous adaptive systems.</>,
-  <>The future we are working toward is a <span className="font-medium text-neutral-900">new foundation for intelligent computing</span>, grounded in science that people can trust.</>,
-];
-
-function EvolutionOfComputing() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const gatherRef = useRef(0);
-  const [shown, setShown] = useState(0);
-  const reduceMotion = useReducedMotion() ?? false;
-  const { scrollYProgress: p } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const n = VISION_PARAGRAPHS.length;
-
-  // The swarm stays pinned. Lines appear one by one as you scroll; once all are shown the section releases.
-  useMotionValueEvent(p, "change", (v) => {
-    gatherRef.current = reduceMotion ? 1 : Math.max(0, Math.min(1, v / 0.6));
-    setShown(reduceMotion ? n : Math.max(0, Math.min(n, Math.floor((v - 0.05) / (0.8 / n) + 1))));
-  });
-
-  const fade = reduceMotion ? "" : "transition-[opacity,transform] duration-700 ease-out";
-
-  return (
-    <section id="evolution" aria-labelledby="evolution-heading" className="relative bg-white scroll-mt-24">
-      <div ref={sectionRef} className="relative" style={{ height: `${reduceMotion ? 100 : 100 + n * 55}svh` }}>
-        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-16">
-          <div className="mx-auto grid w-full max-w-7xl items-center gap-4 px-4 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10 lg:px-12">
-            <div aria-hidden className="relative h-[38svh] min-h-[240px] w-full lg:h-[76svh]">
-              <FutureComputingSimulation className="h-full w-full" gatherRef={gatherRef} />
-            </div>
-            <div className="text-left">
-              <h2 id="evolution-heading" className="font-serif text-3xl leading-tight tracking-tight text-neutral-900 sm:text-5xl">
-                Future Intelligent Computing
-              </h2>
-              <ul className="mt-6 space-y-4 sm:mt-8">
-                {VISION_PARAGRAPHS.map((para, i) => (
-                  <li
-                    key={i}
-                    className={`text-lg leading-relaxed text-neutral-700 sm:text-xl ${fade} ${i < shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
-                  >
-                    {para}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/about#mission"
-                className={`group mt-8 inline-flex items-center gap-1.5 text-sm text-neutral-500 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900 hover:decoration-neutral-900 ${fade} ${
-                  shown >= n ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-              >
-                Explore Our Vision
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

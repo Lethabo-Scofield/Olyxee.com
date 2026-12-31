@@ -58,20 +58,11 @@ function RolesSection() {
   const [filterType, setFilterType] = useState<"all" | RoleType>("all");
   const [filterTeam, setFilterTeam] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [showAll, setShowAll] = useState<boolean>(false);
-
-  const INITIAL_VISIBLE = 6;
-
   const typeFilteredRoles = filterType === "all" ? roles : roles.filter(r => r.type === filterType);
   const visibleTeams = Array.from(new Set(typeFilteredRoles.map(r => r.team)));
   const teamFilteredRoles = filterTeam === "All" ? typeFilteredRoles : typeFilteredRoles.filter(r => r.team === filterTeam);
   const q = searchQuery.trim();
   const matchedRoles = q ? searchRoles(q, teamFilteredRoles) : teamFilteredRoles;
-
-  const isDefaultView = filterType === "all" && filterTeam === "All" && !q;
-  const shouldCollapse = isDefaultView && !showAll && matchedRoles.length > INITIAL_VISIBLE;
-  const filteredRoles = shouldCollapse ? matchedRoles.slice(0, INITIAL_VISIBLE) : matchedRoles;
-  const hiddenCount = matchedRoles.length - filteredRoles.length;
 
   const paidCount = roles.filter(r => r.type === "paid").length;
   const internshipCount = roles.filter(r => r.type === "internship").length;
@@ -91,7 +82,7 @@ function RolesSection() {
               Open roles
             </h2>
             <p className="text-neutral-500 text-lg font-normal">
-              {paidCount} full-time {paidCount === 1 ? "role" : "roles"} and {internshipCount} internships across {teams.length} teams. Remote and hybrid options.
+              Research &amp; Engineering hires for technical ability, adaptability and problem-solving across disciplines. Sales &amp; Business Development sells our products, acquires customers and grows recurring revenue.
             </p>
           </motion.div>
 
@@ -197,67 +188,57 @@ function RolesSection() {
             </motion.aside>
 
             <div>
-              <div className="space-y-0 divide-y divide-neutral-100 border-t border-neutral-100">
-                <AnimatePresence mode="popLayout">
-                  {filteredRoles.map((role, idx) => (
-                    <motion.div
-                      key={role.title}
-                      layout
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.4, delay: idx * 0.04 }}
-                    >
-                      <Link
-                        href={roleHref(role)}
-                        className="w-full text-left py-7 sm:py-8 group flex items-center justify-between gap-6 transition-all"
-                      >
-                        <div className="flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-3 mb-2">
-                            <h3 className="text-xl sm:text-2xl tracking-[-0.015em] font-medium text-neutral-900 group-hover:text-neutral-600 transition-colors">{role.title}</h3>
-                            <span className={`text-[10px] font-medium uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border ${
-                              role.type === "paid"
-                                ? "border-neutral-900 text-neutral-900"
-                                : "border-neutral-200 text-neutral-500"
-                            }`}>
-                              {role.type === "paid" ? "Full-time" : "Internship"}
-                            </span>
-                          </div>
-                          <p className="text-sm text-neutral-500 leading-relaxed max-w-xl font-normal">{role.description}</p>
-                          <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-neutral-400">
-                            <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" />{role.team}</span>
-                            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{role.location}</span>
-                          </div>
-                        </div>
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center group-hover:bg-neutral-900 group-hover:text-white transition-all duration-300">
-                          <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-white transition-colors" />
-                        </div>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
+              {teams.map((team) => {
+                const teamRoles = matchedRoles.filter((role) => role.team === team);
+                if (!teamRoles.length) return null;
+                return (
+                  <section key={team} className="mb-8 last:mb-0">
+                    <h3 className="mb-3 text-base font-medium text-neutral-900">{team}</h3>
+                    <div className="divide-y divide-neutral-100 border-t border-neutral-100">
+                      <AnimatePresence mode="popLayout">
+                        {teamRoles.map((role, idx) => (
+                          <motion.div
+                            key={role.slug}
+                            layout
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.4, delay: idx * 0.04 }}
+                          >
+                            <Link
+                              href={roleHref(role)}
+                              className="w-full text-left py-7 sm:py-8 group flex items-center justify-between gap-6 transition-all"
+                            >
+                              <div className="flex-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-3 mb-2">
+                                  <h4 className="text-xl sm:text-2xl tracking-[-0.015em] font-medium text-neutral-900 group-hover:text-neutral-600 transition-colors">{role.title}</h4>
+                                  <span className={`text-[10px] font-medium uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border ${
+                                    role.type === "paid"
+                                      ? "border-neutral-900 text-neutral-900"
+                                      : "border-neutral-200 text-neutral-500"
+                                  }`}>
+                                    {role.type === "paid" ? "Full-time" : "Internship"}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-neutral-500 leading-relaxed max-w-xl font-normal">{role.description}</p>
+                                <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-neutral-400">
+                                  <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" />{role.team}</span>
+                                  {role.location && <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{role.location}</span>}
+                                </div>
+                              </div>
+                              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center group-hover:bg-neutral-900 group-hover:text-white transition-all duration-300">
+                                <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-white transition-colors" />
+                              </div>
+                            </Link>
+                          </motion.div>
+                        ))}
+                      </AnimatePresence>
+                    </div>
+                  </section>
+                );
+              })}
 
-              {(shouldCollapse || (isDefaultView && showAll && matchedRoles.length > INITIAL_VISIBLE)) && (
-                <div className="pt-8 flex flex-col items-center gap-2">
-                  <button
-                    onClick={() => setShowAll(v => !v)}
-                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-300 text-sm font-medium text-neutral-900 hover:border-neutral-900 hover:bg-neutral-900 hover:text-white transition-all"
-                  >
-                    {showAll
-                      ? `Show fewer roles`
-                      : `View ${hiddenCount} more ${hiddenCount === 1 ? "role" : "roles"}`}
-                    <ArrowRight className={`w-4 h-4 transition-transform ${showAll ? "-rotate-90" : "rotate-90"}`} />
-                  </button>
-                  <p className="text-xs text-neutral-400">
-                    {showAll
-                      ? `Showing all ${matchedRoles.length} open roles`
-                      : `Showing ${filteredRoles.length} of ${matchedRoles.length} open roles`}
-                  </p>
-                </div>
-              )}
-
-              {filteredRoles.length === 0 && (
+              {matchedRoles.length === 0 && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -338,7 +319,7 @@ function ProcessSection() {
     {
       num: "01",
       title: "Apply",
-      desc: "Send us your work - a portfolio, GitHub, blog post, or CV. No cover letter required. We read every application carefully and reply within two to three weeks if we'd like to take the next step.",
+      desc: "Submit your application with a CV or work link and answer the questions for your role. We read every application carefully and reply within two to three weeks if we'd like to take the next step.",
     },
     {
       num: "02",
@@ -488,9 +469,9 @@ const Careers: FC = () => {
     <div className="min-h-screen bg-white text-neutral-900 relative">
       <SEO
         title="Careers"
-        description="Join Olyxee, an AI research company working toward the future of intelligent computing. Open internships and roles across research, engineering, design, and operations."
+        description="Join Olyxee, an AI research company working toward the future of intelligent computing. Explore internships and full-time roles in Research & Engineering and Sales & Business Development."
         path="/careers"
-        keywords={["Olyxee careers", "intelligent computing research", "research internships", "engineering jobs", "Olyxee jobs", "machine learning internship", "technology jobs Johannesburg", "research jobs South Africa"]}
+        keywords={["Olyxee careers", "intelligent computing research", "research internships", "engineering jobs", "Olyxee jobs", "machine learning internship", "technology sales jobs", "business development jobs"]}
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -505,39 +486,16 @@ const Careers: FC = () => {
               logo: "https://olyxee.com/Logo/Olyxee_Logo.png"
             }
           },
-          ...roles.map((role) => ({
+          {
             "@context": "https://schema.org",
-            "@type": "JobPosting",
-            title: role.title,
-            description: `${role.description}\n\nResponsibilities:\n- ${role.responsibilities.join("\n- ")}\n\nRequirements:\n- ${role.requirements.join("\n- ")}`,
-            datePosted: "2026-01-01",
-            validThrough: "2026-12-31",
-            employmentType: role.type === "internship" ? "INTERN" : "FULL_TIME",
-            hiringOrganization: {
-              "@type": "Organization",
-              name: "Olyxee",
-              sameAs: "https://olyxee.com",
-              logo: "https://olyxee.com/Logo/Olyxee_Logo.png",
-            },
-            jobLocation: {
-              "@type": "Place",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: role.location.includes("Johannesburg") ? "Johannesburg" : undefined,
-                addressCountry: "ZA",
-              },
-            },
-            jobLocationType: role.location.toLowerCase().includes("remote") ? "TELECOMMUTE" : undefined,
-            applicantLocationRequirements: role.location.toLowerCase().includes("remote")
-              ? { "@type": "Country", name: "Worldwide" }
-              : undefined,
-            industry: "Research and Technology",
-            occupationalCategory: role.team,
-            url: `https://olyxee.com/careers#${role.title.toLowerCase().replace(/\s+/g, "-")}`,
-            ...(role.type === "internship"
-              ? { baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", value: 0, unitText: "MONTH" } } }
-              : {}),
-          })),
+            "@type": "ItemList",
+            itemListElement: roles.map((role, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: role.title,
+              url: `https://olyxee.com${roleHref(role)}`,
+            })),
+          },
         ]}
       />
       <Header />

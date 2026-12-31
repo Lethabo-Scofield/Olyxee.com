@@ -18,7 +18,7 @@ export interface Role {
   slug: string;
   title: string;
   team: string;
-  location: string;
+  location?: string;
   type: RoleType;
   description: string;
   responsibilities: string[];
@@ -29,401 +29,140 @@ export interface Role {
   process?: { title: string; detail: string }[];
 }
 
-const REMOTE = "Remote";
-const HYBRID = "Hybrid · Johannesburg";
+const TECHNICAL = "Research & Engineering";
+const COMMERCIAL = "Sales & Business Development";
 
-const PAID_QUESTIONS: Question[] = [
-  {
-    id: "phone",
-    label: "Phone number",
-    placeholder: "+27 ...",
-    type: "text",
-    required: true,
-    inputMode: "tel",
-    autoComplete: "tel",
-  },
-  {
-    id: "location",
-    label: "Where are you based?",
-    placeholder: "City, country",
-    type: "text",
-    required: true,
-    autoComplete: "address-level2",
-  },
-  {
-    id: "linkedin_link",
-    label: "LinkedIn profile",
-    placeholder: "https://linkedin.com/in/...",
-    type: "url",
-    required: true,
-    inputMode: "url",
-  },
-  {
-    id: "portfolio_link",
-    label: "Link to relevant work",
-    placeholder: "https://...",
-    type: "url",
-    required: true,
-    inputMode: "url",
-    hint: "Share a GitHub profile, portfolio, campaign or project.",
-  },
-  {
-    id: "research_link",
-    label: "Google Scholar, arXiv, or publications profile",
-    placeholder: "https://scholar.google.com/citations?user=...",
-    type: "url",
-    required: false,
-    inputMode: "url",
-    hint: "Share publications if relevant to this role. This is optional.",
-  },
-  {
-    id: "certifications",
-    label: "Relevant certifications",
-    placeholder: "e.g. AWS Professional, CKA, OSCP, CISSP, CFA",
-    type: "textarea",
-    required: false,
-    hint: "List any professional certifications relevant to this role.",
-  },
-  {
-    id: "cv_link",
-    label: "Link to your CV",
-    placeholder: "Google Drive, Dropbox, or personal site (shared, view access)",
-    type: "url",
-    required: true,
-    inputMode: "url",
-    hint: "Make sure the link is publicly viewable.",
-  },
-  {
-    id: "current_role",
-    label: "Current role and company",
-    placeholder: "e.g. Senior Engineer, Acme Corp",
-    type: "text",
-    required: true,
-  },
-  {
-    id: "years_experience",
-    label: "Years of relevant experience",
-    placeholder: "e.g. 6",
-    type: "text",
-    required: true,
-    inputMode: "numeric",
-  },
-  {
-    id: "essay_impact",
-    label: "A project you led",
-    placeholder: "What was the problem, what did you do, and what changed?",
-    type: "textarea",
-    required: true,
-    hint: "A short, specific example is enough.",
-  },
-  {
-    id: "essay_why",
-    label: "Why this role at Olyxee?",
-    placeholder: "What interests you? What would you focus on in your first six months?",
-    type: "textarea",
-    required: true,
-  },
-  {
-    id: "essay_hard",
-    label: "A difficult problem you solved",
-    placeholder: "Share an example from the past year, the trade-offs and how you chose an approach.",
-    type: "textarea",
-    required: true,
-  },
-  {
-    id: "references",
-    label: "Two professional references",
-    placeholder: "Names, how you worked together, and email addresses.",
-    type: "textarea",
-    required: true,
-    hint: "We will ask for your permission before contacting them.",
-  },
-  {
-    id: "salary",
-    label: "Expected annual salary",
-    placeholder: "e.g. ZAR 850,000 / USD 95,000",
-    type: "text",
-    required: true,
-  },
-  {
-    id: "start_date",
-    label: "When can you start?",
-    placeholder: "e.g. 1 August 2026, or 4 weeks notice",
-    type: "text",
-    required: true,
-  },
-  {
-    id: "work_auth",
-    label: "Work authorization",
-    type: "select",
-    required: true,
-    options: [
-      "I have the right to work in South Africa",
-      "I will need visa sponsorship",
-      "I will work remotely from another country",
-    ],
-  },
+const fullTimeQuestions: Question[] = [
+  { id: "phone", label: "Phone number", type: "text", required: true, inputMode: "tel", autoComplete: "tel" },
+  { id: "location", label: "Where are you based?", placeholder: "City, country", type: "text", required: true },
+  { id: "cv_link", label: "Link to your CV", type: "url", required: true, inputMode: "url", hint: "Use a link the hiring team can open." },
+  { id: "essay_why", label: "Why this role at Olyxee?", type: "textarea", required: true },
+  { id: "start_date", label: "When could you start?", type: "text", required: true },
 ];
 
-const PAID_PROCESS: { title: string; detail: string }[] = [
-  {
-    title: "Written application",
-    detail: "Submit your application. We review it and contact you by email about next steps.",
-  },
-  {
-    title: "Founder screen",
-    detail: "A 30 minute conversation with the founder. We talk about your trajectory, your work, and how you think.",
-  },
-  {
-    title: "Take-home exercise",
-    detail: "A paid, role-specific exercise that takes 6 to 10 hours over a week. We pay market rate for your time on this.",
-  },
-  {
-    title: "Technical deep dive",
-    detail: "Two hours with two people from the team. We go deep on your exercise, your past work, and a live problem in your domain.",
-  },
-  {
-    title: "Final interviews",
-    detail: "Three to four conversations with people you would work with most closely. We make sure both sides have everything they need.",
-  },
-  {
-    title: "References and offer",
-    detail: "We contact your references, then move quickly to a written offer with compensation, equity, and start details spelled out.",
-  },
+const technicalQuestions: Question[] = [
+  ...fullTimeQuestions,
+  { id: "portfolio_link", label: "Link to relevant work", type: "url", inputMode: "url", hint: "Share a project, repository, report or publication if available." },
+  { id: "essay_hard", label: "Describe a technical problem you worked on", type: "textarea", required: true, hint: "Explain your contribution, how you chose an approach and how you evaluated the result. Coursework and personal projects are welcome." },
 ];
+
+function salesQuestions(label: string, hint: string): Question[] {
+  return [
+    ...fullTimeQuestions,
+    { id: "essay_impact", label, type: "textarea", required: true, hint },
+  ];
+}
 
 export const roles: Role[] = [
-  // ─── PAID ROLES ──────────────────────────────────────────────────────
   {
-    slug: "account-manager-executive",
-    title: "Account Manager Executive",
-    team: "Sales",
-    location: REMOTE,
+    slug: "technical-staff-intern",
+    title: "Technical Staff Intern",
+    team: TECHNICAL,
+    type: "internship",
+    location: "Remote",
+    description: "For students, graduates and people at the start of a technical career. Contribute to intelligent computing research, infrastructure or products while learning across disciplines.",
+    responsibilities: [
+      "Prototype AI and machine learning ideas, run experiments and document results.",
+      "Contribute to software, product engineering, data systems or computing infrastructure.",
+      "Build tests and evaluations that measure software and model reliability.",
+    ],
+    requirements: [
+      "Technical foundations demonstrated through coursework, research or projects.",
+      "Ability to break down problems, test ideas and explain your findings.",
+      "Intellectual curiosity and willingness to learn tools and methods across disciplines.",
+    ],
+  },
+  {
+    slug: "associate-member-of-technical-staff",
+    title: "Associate Member of Technical Staff (AMTS)",
+    team: TECHNICAL,
     type: "paid",
-    description:
-      "Own Olyxee's customer relationships from first conversation to long-term partnership. Win new accounts, grow existing ones, and bring what customers need back to the product and research teams.",
-    level: "Senior · 5+ years in B2B technology sales or account management",
-    compensation: "Top-of-band salary, significant equity, performance bonus, learning budget.",
+    level: "Entry-level",
+    description: "A full-time entry-level role contributing to Olyxee’s research, engineering and product development. Projects span technical domains and are matched to your expertise, capabilities and Olyxee’s priorities.",
     responsibilities: [
-      "Own the full sales cycle for new accounts, from prospecting and qualification to proposal and close",
-      "Manage and grow existing customer relationships, renewals, and expansion",
-      "Run technical discovery and demos alongside the engineering team",
-      "Build and maintain a clear, accurate pipeline and forecast",
-      "Bring customer feedback to product and engineering, and help shape how Olyxee takes technology to market",
+      "Develop prototypes and design experiments to evaluate ideas in intelligent computing.",
+      "Build and improve software, data systems, infrastructure and product features.",
+      "Measure system behaviour and reliability, document trade-offs and use evidence to guide decisions.",
     ],
     requirements: [
-      "5+ years selling or managing accounts for technical or B2B products, including at an early-stage company",
-      "A record of closing and growing enterprise accounts, with results you can defend in numbers",
-      "Comfortable explaining complex technology, including AI, to senior business and technical buyers",
-      "Experience managing a pipeline end to end in a CRM, with honest forecasting",
-      "Calm operator who can run several accounts and conversations at once without dropping balls",
+      "A foundation in one or more areas such as AI, systems, software, data or applied research.",
+      "Evidence of solving technical problems and evaluating the results.",
+      "Ability to learn across disciplines and communicate technical decisions clearly.",
     ],
-    questions: PAID_QUESTIONS,
-    process: PAID_PROCESS,
+    questions: technicalQuestions,
   },
-
-  // ─── INTERNSHIPS (all unpaid) ─────────────────────────────────────────
   {
-    slug: "applied-ai-research-intern",
-    title: "Applied AI Research Intern",
-    team: "Research",
-    location: REMOTE,
+    slug: "sales-intern",
+    title: "Sales Intern",
+    team: COMMERCIAL,
     type: "internship",
-    description:
-      "Work alongside our researchers on intelligent systems, from reasoning and autonomy to evaluation, and learn how applied AI research moves from question to prototype.",
+    location: "Remote",
+    description: "Research prospects, contact potential customers and help turn early conversations into qualified sales opportunities.",
     responsibilities: [
-      "Review literature and summarise what matters for a live research question",
-      "Help design and run experiments on reasoning, autonomy, and agent behaviour",
-      "Build small prototypes and evaluation setups to test ideas",
-      "Write up methods and findings as clear research notes and internal reports",
+      "Research target accounts and build prospect lists.",
+      "Draft outbound messages, follow up with prospects and support customer conversations.",
+      "Track responses, qualified opportunities and handoffs in the sales pipeline.",
     ],
     requirements: [
-      "Strong Python and curiosity about machine learning, agents, or evaluation",
-      "Some prior research or ML project experience (coursework, lab, or personal)",
-      "Currently studying or recently graduated",
+      "Clear written and verbal communication.",
+      "Ability to research businesses and organise follow-ups accurately.",
+      "Interest in selling technical products and understanding why customers buy.",
     ],
   },
   {
-    slug: "research-engineering-intern",
-    title: "Research Engineering Intern",
-    team: "Research",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Turn research ideas into working experiments. You will build the code, benchmarks, and tooling that make our research reproducible.",
+    slug: "sales-development-representative",
+    title: "Sales Development Representative",
+    team: COMMERCIAL,
+    type: "paid",
+    description: "Build a pipeline for Olyxee’s products by identifying prospective customers, conducting outbound sales and arranging demonstrations for qualified buyers.",
     responsibilities: [
-      "Implement experiments and prototypes from research ideas and papers",
-      "Build benchmarks and evaluation harnesses for models and systems",
-      "Write clean, reproducible research code with tracked configs and results",
-      "Help automate experiment runs and compare results across model versions",
+      "Identify target accounts and contact relevant decision-makers.",
+      "Qualify opportunities by assessing customer needs, timing and buying process.",
+      "Schedule product demonstrations and track conversion from outreach to qualified opportunities.",
     ],
     requirements: [
-      "Strong Python and software engineering fundamentals",
-      "Some hands-on ML experience, such as training, fine-tuning, or evaluating models",
-      "Currently studying or recently graduated",
+      "Ability to research prospects and write relevant outbound messages.",
+      "Clear communication and consistent follow-up across a sales pipeline.",
+      "Ability to use outreach and qualification results to improve prospecting.",
     ],
+    questions: salesQuestions("Describe a prospecting or qualification example", "Explain how you identified prospects, contacted them and measured the outcome."),
   },
   {
-    slug: "applied-ai-engineering-intern",
-    title: "Applied AI Engineering Intern",
-    team: "Engineering & AI",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Build AI features that reach real users. Work on agents, model integrations, and retrieval systems, and learn what it takes to ship them reliably.",
+    slug: "account-executive",
+    title: "Account Executive",
+    team: COMMERCIAL,
+    type: "paid",
+    location: "Remote",
+    description: "Manage qualified opportunities from discovery through close, acquire paying customers and grow monthly recurring revenue.",
     responsibilities: [
-      "Help build AI applications, agents, and workflows on top of modern models",
-      "Integrate models, tools, and data sources, including retrieval and context systems",
-      "Contribute to evaluation pipelines that show whether a feature behaves correctly",
-      "Support the path from prototype to production AI features",
+      "Run discovery calls and product demonstrations around customer needs.",
+      "Develop proposals, negotiate commercial terms and close qualified opportunities.",
+      "Track conversion, customer acquisition and monthly recurring revenue, and keep forecasts current.",
     ],
     requirements: [
-      "Strong Python or TypeScript and solid software fundamentals",
-      "Some project experience with LLMs, agents, or retrieval (coursework, research, or personal)",
-      "Currently studying or recently graduated",
+      "Experience selling B2B products and managing a sales cycle through close.",
+      "Ability to explain technical products to business and technical buyers.",
+      "Examples of sales outcomes you can quantify and explain.",
     ],
+    questions: salesQuestions("Describe a deal you helped close", "Explain your role in discovery, demonstration or negotiation and share the outcome where possible."),
   },
   {
-    slug: "product-engineering-intern",
-    title: "Product Engineering Intern",
-    team: "Engineering & AI",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Build customer-facing software across the stack, working with senior engineers on the products people use every day.",
+    slug: "business-development-manager",
+    title: "Business Development Manager",
+    team: COMMERCIAL,
+    type: "paid",
+    description: "Identify new markets and build strategic partnerships that expand product adoption and produce recurring revenue.",
     responsibilities: [
-      "Ship features across frontend, backend, APIs, and databases",
-      "Help build integrations and the infrastructure behind our products",
-      "Write tests, review code, and help raise the engineering bar",
-      "Pair with senior engineers on real production systems",
+      "Assess new markets and identify partners with a path to customer acquisition.",
+      "Develop and negotiate commercial partnerships and agree on measurable goals.",
+      "Track partner-sourced opportunities, paying customers and recurring revenue.",
     ],
     requirements: [
-      "Comfortable in a modern stack (TypeScript, React, Node, Python, or Go)",
-      "Some prior project experience (coursework, open source, or personal)",
-      "Currently studying or recently graduated",
+      "Experience developing commercial partnerships or opening new markets.",
+      "Ability to assess market opportunities and negotiate mutual commercial value.",
+      "Evidence of turning relationships into qualified opportunities or revenue.",
     ],
-  },
-  {
-    slug: "data-intelligence-engineering-intern",
-    title: "Data & Intelligence Engineering Intern",
-    team: "Data & Intelligence",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Build the data foundations that intelligent systems depend on, from pipelines and datasets to structured knowledge and analytics.",
-    responsibilities: [
-      "Help design and operate data pipelines on real product data",
-      "Build and maintain datasets and structured knowledge for AI systems",
-      "Model data for analytics, model evaluation, and product features",
-      "Contribute to data quality, lineage, and observability work",
-    ],
-    requirements: [
-      "Strong SQL and Python",
-      "Some exposure to modern data tooling (dbt, Airflow, Snowflake, BigQuery, or similar)",
-      "Currently studying or recently graduated",
-    ],
-  },
-  {
-    slug: "ai-evaluation-reliability-intern",
-    title: "AI Evaluation & Reliability Intern",
-    team: "Quality & Reliability",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Measure how well our AI systems and products actually work. You will design tests that catch regressions, hallucinations, and workflow failures before customers do.",
-    responsibilities: [
-      "Design evaluation suites for model behaviour, reasoning quality, and hallucinations",
-      "Measure regressions and reliability across model, prompt, and product changes",
-      "Build automated tests for APIs, services, and end-to-end workflows",
-      "Report failures clearly and work with engineers to prevent them recurring",
-    ],
-    requirements: [
-      "Strong analytical mindset, attention to detail, and some Python or scripting",
-      "Familiarity with test automation or an interest in evaluating AI systems",
-      "Currently studying or recently graduated",
-    ],
-  },
-  {
-    slug: "ai-security-engineering-intern",
-    title: "AI Security Engineering Intern",
-    team: "Security",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Help secure Olyxee's products, infrastructure, and AI systems. Work with engineers on application security, access control, and authorised security testing.",
-    responsibilities: [
-      "Review code and features for security issues before they ship",
-      "Contribute to vulnerability assessment, dependency audits, and remediation",
-      "Help secure AI systems, including prompt injection and data exposure risks",
-      "Support access control, secrets handling, monitoring, and secure development practice",
-    ],
-    requirements: [
-      "Solid fundamentals in web security (OWASP Top 10, authentication, encryption)",
-      "Some hands-on experience (CTFs, labs, coursework, bug bounties, or personal projects)",
-      "Familiarity with at least one language such as Python, TypeScript, or Go",
-      "Currently studying or recently graduated",
-    ],
-  },
-  {
-    slug: "forward-deployed-ai-engineering-intern",
-    title: "Forward Deployed AI Engineering Intern",
-    team: "Engineering & AI",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Work close to customers and engineers to connect Olyxee technology to real customer environments, from technical discovery to deployment.",
-    responsibilities: [
-      "Help understand customer problems and turn them into technical requirements",
-      "Support configuration, integrations, and enterprise deployments of Olyxee systems",
-      "Troubleshoot implementation issues and document what you learn",
-      "Pass clear technical feedback from customers back to the product and engineering teams",
-    ],
-    requirements: [
-      "Solid programming fundamentals and comfort with APIs and integrations",
-      "Strong communication and a curiosity about how customers use software",
-      "Currently studying or recently graduated",
-    ],
-  },
-  {
-    slug: "account-executive-intern",
-    title: "Account Executive Intern",
-    team: "Sales",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Learn how modern B2B technology companies win and manage customers. You will work across the sales cycle with the team that owns it.",
-    responsibilities: [
-      "Support prospecting and qualification of new customers",
-      "Help prepare for customer conversations, demos, and proposals",
-      "Maintain pipeline and customer records in the CRM",
-      "Research target markets, accounts, and commercial opportunities",
-    ],
-    requirements: [
-      "Strong writing, communication, and structured thinking",
-      "Interest in enterprise software, AI, and how B2B deals are won",
-      "Currently studying or recently graduated",
-    ],
-  },
-  {
-    slug: "growth-gtm-intern",
-    title: "Growth & GTM Intern",
-    team: "Marketing",
-    location: REMOTE,
-    type: "internship",
-    description:
-      "Help take Olyxee's products to market. Work on positioning, campaigns, and growth experiments that bring in the right customers.",
-    responsibilities: [
-      "Support customer acquisition and demand generation campaigns",
-      "Help sharpen positioning and messaging for products and launches",
-      "Run small growth experiments and report what the results show",
-      "Contribute market research, content, and go-to-market execution",
-    ],
-    requirements: [
-      "Strong writing and communication skills",
-      "Some experience with content, campaigns, or growth work (personal or professional)",
-      "Interest in AI, technology, and B2B go-to-market",
-      "Currently studying or recently graduated",
-    ],
+    questions: salesQuestions("Describe a commercial partnership you developed", "Explain how you identified the opportunity, developed the relationship and measured its results."),
   },
 ];
 
@@ -457,7 +196,6 @@ const SYNONYMS: Record<string, string[]> = {
   cloud: ["cloud", "aws", "gcp", "azure", "infrastructure", "infra", "terraform", "kubernetes", "devops"],
   security: ["security", "infosec", "appsec", "vulnerability", "penetration", "compliance", "auth", "encryption"],
   qa: ["qa", "quality", "test", "testing", "automation", "regression", "integration", "reliability"],
-  marketing: ["marketing", "brand", "growth", "content", "social", "launch", "positioning", "messaging", "campaign", "seo"],
   sales: ["sales", "account", "revenue", "pipeline", "enterprise", "customer", "discovery", "b2b"],
   bd: ["bd", "business development", "partnerships", "alliances", "partner", "go-to-market", "gtm"],
   operations: ["operations", "ops", "delivery", "project", "program", "coordination", "logistics", "vendor", "scheduling", "admin"],
@@ -466,7 +204,6 @@ const SYNONYMS: Record<string, string[]> = {
   solutions: ["solutions", "se", "sales engineer", "implementation", "deploy", "integration", "onboarding", "enterprise"],
   support: ["support", "customer success", "cs", "help", "service"],
   intern: ["intern", "internship", "student", "graduate"],
-  senior: ["senior", "staff", "lead", "principal"],
   remote: ["remote", "anywhere"],
 };
 
@@ -492,7 +229,7 @@ function roleHaystack(r: Role) {
     team: r.team.toLowerCase(),
     body: [
       r.description,
-      r.location,
+      r.location ?? "",
       r.level ?? "",
       ...(r.responsibilities ?? []),
       ...(r.requirements ?? []),

@@ -208,11 +208,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const body = await req.json().catch(() => ({}));
+    const body = (await req.json().catch(() => null)) ?? {};
 
     const requestedRoleTitle = clean(body.role_title, 200);
     const role = findRoleByTitle(requestedRoleTitle);
-    if (!role) {
+    const requestedRoleSlug = clean(body.role_slug, 200);
+    if (!role || (requestedRoleSlug && requestedRoleSlug !== role.slug)) {
       return NextResponse.json(
         { error: "This role isn't open right now." },
         { status: 400 }

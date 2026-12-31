@@ -121,48 +121,48 @@ async function run() {
     checks += 3;
   }
 
-  const research = roles.paidRoles.filter((role) =>
-    ["research-scientist-ai", "staff-machine-learning-engineer"].includes(role.slug));
-  assert.equal(research.length, 2);
-  for (const role of roles.paidRoles) {
-    const publications = role.questions.find((question) => question.id === "research_link");
-    assert.equal(publications.required, research.includes(role));
-    checks++;
-  }
+  assert.deepEqual(Array.from(roles.teams), ["Research & Engineering", "Sales & Business Development"]);
+  assert.deepEqual(Array.from(roles.roles, (role) => role.slug), [
+    "technical-staff-intern", "associate-member-of-technical-staff", "sales-intern",
+    "sales-development-representative", "account-executive", "business-development-manager",
+  ]);
 
-  const internship = roles.internshipRoles[0];
-  const internApplication = {
-    role_title: internship.title,
-    role_slug: internship.slug,
-    full_name: "Test Applicant",
-    email: "applicant@example.test",
-    portfolio: "https://example.test/work",
-    school: "Test school",
-    message: "I would like to learn.",
-  };
-  const internshipApi = createApi();
-  assert.equal((await internshipApi.submit(internApplication)).status, 200);
-  assert.equal((await createApi().submit({ ...internApplication, portfolio: "" })).status, 400);
-  assert.equal((await createApi().submit({ ...internApplication, portfolio: "invalid" })).status, 400);
-  assert.equal((await createApi().submit({ ...internApplication, email: "invalid" })).status, 400);
-  const internText = summary.buildCareerApplicationSummary(internship, {
-    first_name: "Test", surname: "Applicant", email: internApplication.email,
-    portfolio: internApplication.portfolio, school: internApplication.school,
-    message: internApplication.message,
-  });
-  for (const value of [internship.title, "Test Applicant", internApplication.email,
-    internApplication.portfolio, internApplication.school, internApplication.message]) {
-    assert.ok(internText.includes(value), "Internship download retains entered application data");
-  }
-  checks += 5;
+  for (const internship of roles.internshipRoles) {
+    const internApplication = {
+      role_title: internship.title,
+      role_slug: internship.slug,
+      full_name: "Test Applicant",
+      email: "applicant@example.test",
+      portfolio: "https://example.test/work",
+      school: "Test school",
+      message: "I would like to learn.",
+    };
+    const internshipApi = createApi();
+    assert.equal((await internshipApi.submit(internApplication)).status, 200);
+    assert.equal((await createApi().submit({ ...internApplication, portfolio: "" })).status, 400);
+    assert.equal((await createApi().submit({ ...internApplication, portfolio: "invalid" })).status, 400);
+    assert.equal((await createApi().submit({ ...internApplication, email: "invalid" })).status, 400);
+    const internText = summary.buildCareerApplicationSummary(internship, {
+      first_name: "Test", surname: "Applicant", email: internApplication.email,
+      portfolio: internApplication.portfolio, school: internApplication.school,
+      message: internApplication.message,
+    });
+    for (const value of [internship.title, "Test Applicant", internApplication.email,
+      internApplication.portfolio, internApplication.school, internApplication.message]) {
+      assert.ok(internText.includes(value), "Internship download retains entered application data");
+    }
+    checks += 5;
 
-  assert.equal((await createApi({ configured: false }).submit(internApplication)).status, 500);
-  assert.equal((await createApi({ fail: true }).submit(internApplication)).status, 502);
-  assert.equal((await createApi().submit({ ...internApplication, role_title: "Unknown role" })).status, 400);
+    assert.equal((await createApi({ configured: false }).submit(internApplication)).status, 500);
+    assert.equal((await createApi({ fail: true }).submit(internApplication)).status, 502);
+    assert.equal((await createApi().submit({ ...internApplication, role_title: "Growth & GTM Intern", role_slug: "growth-gtm-intern" })).status, 400);
+    assert.equal((await createApi().submit({ ...internApplication, role_slug: "wrong-role" })).status, 400);
+    checks += 4;
+  }
   const limitedApi = createApi();
   for (let index = 0; index < 3; index++) await limitedApi.submit({});
   assert.equal((await limitedApi.submit({})).status, 429);
-  checks += 4;
+  checks++;
   console.log(`Passed ${checks} careers checks. No real email sent; no workspace secrets accessed.`);
 }
 
