@@ -15,17 +15,17 @@ function published(slug: string, title: string, image?: string): EditorialItem {
 
 const featured = [
   {
-    title: "Coordinate freight forwarding around a shared shipment record",
+    title: "Intelligent computing for Logistics",
     href: "https://freightics.olyxee.com/",
     image: "/images/freightics-shipping.webp",
     alt: "A shipment route, activity history and carrier details in Freightics",
     category: "Freightics",
   },
-  published("finir", "Introducing FinIR for auditable financial computation", "/research/finir-card-excel.webp"),
+  published("finir", "Semantic Financial Computing Library", "/research/finir-card-excel.webp"),
 ];
 
 const orgniFeature: EditorialItem = {
-  title: "Tag @Orgni in Microsoft Teams",
+  title: "Orgni now available on Microsoft Teams",
   href: "https://orgni.olyxee.com/",
   image: "/images/orgni-teams-feature-banner.png",
   category: "Orgni",
@@ -35,7 +35,7 @@ const researchAndNews: EditorialItem[] = [
   published("olyxee-and-blackroid-advance-intelligent-computing", "Olyxee and Blackroid unite research and enterprise expertise", "/images/research/blackroid/olyxee-x-blackroid-card.webp"),
   published("olyxee-joins-claude-partner-network", "Olyxee joins the Claude Partner Network", "/images/research/claude-partner-network/olyxee-claude-news-thumbnail.png"),
   {
-    title: "Find the context behind a finance close in Microsoft Teams",
+    title: "Accelerate your finance team like calculators did in 19th century",
     href: "https://orgni.olyxee.com/",
     image: "/images/orgni-business-thumbnail.png",
     alt: "Orange Orgni mark on a light blue background",

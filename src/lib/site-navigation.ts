@@ -23,10 +23,10 @@ export const navigation: NavigationGroup[] = [
     { title: "Customer stories", href: "/stories" },
   ] },
   { label: "Developers", links: [
-    { title: "Developer overview", href: "/developers" },
     { title: "Documentation", href: "/docs" },
     { title: "API reference", href: "/docs?tab=api&page=api-reference" },
-    { title: "Olyxee on Hugging Face", href: "https://huggingface.co/Olyxee" },
+    { title: "Datasets", href: "https://huggingface.co/Olyxee/datasets" },
+    { title: "Models", href: "https://huggingface.co/Olyxee/models" },
   ] },
   { label: "Company", links: [
     { title: "About Olyxee", href: "/about" },

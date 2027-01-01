@@ -189,7 +189,6 @@ const PaidRolePage: FC<Props> = ({ role }) => {
           <CareerRoleBanner title={role.title} />
           <motion.header initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mt-8 grid gap-8 border-b border-neutral-200 pb-9 sm:mt-10 md:grid-cols-[1fr_auto] md:items-end">
             <div>
-              <p className="mb-4 text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500">{role.team} <span aria-hidden="true">/</span> Full-time</p>
               <p className="max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">{role.description}</p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-600">
                 <span className="inline-flex items-center gap-2"><Briefcase className="h-4 w-4 text-neutral-900" />{role.team}</span>

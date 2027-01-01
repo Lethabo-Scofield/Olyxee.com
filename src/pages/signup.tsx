@@ -1,300 +1,135 @@
-import { FC, useEffect, useMemo, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/router";
+import Link from "next/link";
 import SEO from "../components/SEO";
 import Header from "../components/header";
 import Footer from "../components/footer";
-import Link from "next/link";
-import { ArrowRight, Loader2 } from "lucide-react";
 
-type Tool = "api" | "general";
-
-type ToolConfig = {
-  kicker: string;
-  headline: string;
-  subhead: string;
-  features: string[];
-  ctaLabel: string;
-  successTitle: string;
-  successBody: string;
-  redirect?: { href: string; label: string; delayMs: number };
-  seoTitle: string;
-  seoDescription: string;
-};
-
-const TOOL_CONFIG: Record<Tool, ToolConfig> = {
-  api: {
-    kicker: "API access",
-    headline: "Explore API access.",
-    subhead:
-      "Tell us what you are hoping to build with Olyxee. Our team can follow up about available API access and integration options.",
-    features: [
-      "Share your intended use case",
-      "Discuss Orgni and organizational workflows",
-      "Ask about current integration options",
-      "Connect with the Olyxee team",
-    ],
-    ctaLabel: "Join the API waitlist",
-    successTitle: "Thanks for your interest.",
-    successBody: "Taking you to the documentation now.",
-    redirect: { href: "/docs", label: "Go to documentation", delayMs: 1500 },
-    seoTitle: "API access | Olyxee",
-    seoDescription:
-      "Contact Olyxee about API access and integration options for Orgni and organizational workflows.",
-  },
+const signupCopy = {
   general: {
-    kicker: "Get started",
-    headline: "Follow our research.",
-    subhead:
-      "Hear about Olyxee's research into Organizational Intelligence and the products we build along the way.",
-    features: [
-      "Updates on Organizational Intelligence research",
-      "News about Orgni and organizational work",
-      "Updates on Freightics",
-      "Occasional product and company news",
-    ],
-    ctaLabel: "Join waitlist",
-    successTitle: "You're on the list.",
-    successBody: "We'll share updates about Olyxee's research and products.",
+    title: "Follow our research",
+    description: "Get updates on Olyxee research, releases, and products.",
+    submit: "Join the waitlist",
+    success: "You’re on the list.",
     seoTitle: "Olyxee research and product updates",
-    seoDescription:
-      "Sign up for updates about Olyxee's research into Organizational Intelligence and its products.",
+  },
+  api: {
+    title: "Request API access",
+    description: "Tell us what you’d like to build with Olyxee.",
+    submit: "Join the API waitlist",
+    success: "Thanks for your interest.",
+    seoTitle: "API access | Olyxee",
   },
 };
 
-const SignUp: FC = () => {
-  const router = useRouter();
-  const tool: Tool = router.query.tool === "api" ? "api" : "general";
-  const config = useMemo(() => TOOL_CONFIG[tool], [tool]);
+const fieldClass = "mt-2 block w-full rounded-md border border-neutral-300 bg-white px-3 py-3 text-base text-neutral-950 focus-visible:border-neutral-950 focus-visible:outline-2 focus-visible:outline-neutral-950";
 
-  const [formData, setFormData] = useState({ name: "", email: "", company: "", business: "" });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [serverMessage, setServerMessage] = useState<string | null>(null);
+export default function SignUp() {
+  const router = useRouter();
+  const tool = router.query.tool === "api" ? "api" : "general";
+  const copy = signupCopy[tool];
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState<{ tool: typeof tool; message?: string } | null>(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (status !== "success" || !config.redirect) return;
-    const t = setTimeout(() => {
-      router.push(config.redirect!.href);
-    }, config.redirect.delayMs);
-    return () => clearTimeout(t);
-  }, [status, config, router]);
+    if (success?.tool !== "api") return;
+    const timer = setTimeout(() => { void router.push("/docs"); }, 1500);
+    return () => clearTimeout(timer);
+  }, [success, router]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (status === "submitting") return;
-    setStatus("submitting");
-    setErrorMessage(null);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    const fields = new FormData(event.currentTarget);
+    setSubmitting(true);
+    setError("");
     try {
-      const res = await fetch("/api/waitlist", {
+      const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: formData.email,
-          name: formData.name,
-          company: formData.company,
-          business: formData.business,
           tool,
+          name: fields.get("name"),
+          email: fields.get("email"),
+          company: fields.get("company") ?? "",
+          business: fields.get("business") ?? "",
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data?.error || "Something went wrong. Please try again.");
-      }
-      if (data?.message && typeof data.message === "string") {
-        setServerMessage(data.message);
-      }
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Something went wrong. Please try again.");
+      setSuccess({ tool, message: typeof result.message === "string" ? result.message : undefined });
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-  };
-
-  const submitted = status === "success";
-  const submitting = status === "submitting";
-
-  const inputClass =
-    "w-full px-3.5 py-3 bg-white border border-neutral-300 rounded-md text-[15px] text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors disabled:opacity-60";
+  }
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900 relative">
-      <SEO title={config.seoTitle} description={config.seoDescription} path="/signup" />
-      <div className="grain" />
+    <div className="min-h-screen bg-white text-neutral-950">
+      <SEO title={copy.seoTitle} description={copy.description} path="/signup" />
       <Header />
+      <main className="editorial-shell pb-20 pt-28 sm:pb-28 sm:pt-36">
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
+          <div>
+            <h1 className="text-4xl font-medium leading-none tracking-tight sm:text-5xl lg:text-6xl">
+              {copy.title}
+            </h1>
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-neutral-600 sm:text-lg">{copy.description}</p>
+            {tool === "api" && <Link href="/docs" className="editorial-text-link mt-3">Read the documentation</Link>}
+          </div>
 
-      <section className="pt-32 sm:pt-40 pb-24 sm:pb-32 px-4 sm:px-6">
-        <div className="max-w-md mx-auto">
-          <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-neutral-500 mb-5">
-            {config.kicker}
-          </p>
-
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-neutral-900 tracking-tight leading-[1.1] mb-5">
-            {config.headline}
-          </h1>
-
-          <p className="text-[15px] sm:text-base text-neutral-500 leading-relaxed font-normal mb-10">
-            {config.subhead}
-          </p>
-
-          {submitted ? (
-            <div role="status" aria-live="polite" className="border-t border-neutral-200 pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900 mb-2">{config.successTitle}</h2>
-              {serverMessage && (
-                <p className="text-sm text-neutral-700 mb-1">{serverMessage}</p>
-              )}
-              <p className="text-sm text-neutral-500 mb-6">{config.successBody}</p>
-              {config.redirect ? (
-                <div className="flex items-center gap-2 text-sm text-neutral-700">
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden />
-                  <Link href={config.redirect.href} className="underline underline-offset-4 hover:text-neutral-900 transition-colors">
-                    {config.redirect.label}
-                  </Link>
-                </div>
-              ) : (
-                <Link href="/" className="text-sm text-neutral-700 underline underline-offset-4 hover:text-neutral-900 transition-colors">
-                  Back to home
-                </Link>
-              )}
+          {success ? (
+            <div role="status" className="min-w-0">
+              <h2 className="text-2xl font-medium tracking-tight">{signupCopy[success.tool].success}</h2>
+              {success.message && <p className="mt-3 text-sm text-neutral-600">{success.message}</p>}
+              <Link href={success.tool === "api" ? "/docs" : "/"} className="editorial-text-link mt-4">
+                {success.tool === "api" ? "Go to documentation" : "Back to home"}
+              </Link>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-5">
-              <div>
-                <label htmlFor="name" className="block text-[13px] font-medium text-neutral-800 mb-1.5">
-                  Full name <span className="text-neutral-400">*</span>
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  disabled={submitting}
-                  value={formData.name}
-                  onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  className={inputClass}
-                  placeholder="Your name"
-                />
-              </div>
+            <form onSubmit={handleSubmit} aria-busy={submitting} className="min-w-0">
+              <fieldset disabled={submitting} className="space-y-5 disabled:opacity-70">
+                <div>
+                  <label htmlFor="name" className="text-sm font-medium">Full name</label>
+                  <input id="name" name="name" autoComplete="name" required maxLength={120} className={fieldClass} />
+                </div>
+                <div>
+                  <label htmlFor="email" className="text-sm font-medium">Email address</label>
+                  <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} className={fieldClass} />
+                </div>
 
-              <div>
-                <label htmlFor="email" className="block text-[13px] font-medium text-neutral-800 mb-1.5">
-                  Email <span className="text-neutral-400">*</span>
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  disabled={submitting}
-                  value={formData.email}
-                  onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  className={inputClass}
-                  placeholder="you@company.com"
-                />
-              </div>
-
-              {tool === "api" && (
-                <>
-                  <div>
-                    <label htmlFor="company" className="block text-[13px] font-medium text-neutral-800 mb-1.5">
-                      Company <span className="text-neutral-400">*</span>
-                    </label>
-                    <input
-                      id="company"
-                      type="text"
-                      required
-                      disabled={submitting}
-                      value={formData.company}
-                      onChange={e => setFormData(prev => ({ ...prev, company: e.target.value }))}
-                      className={inputClass}
-                      placeholder="Company name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="business" className="block text-[13px] font-medium text-neutral-800 mb-1.5">
-                      Tell us about your business <span className="text-neutral-400">*</span>
-                    </label>
-                    <textarea
-                      id="business"
-                      required
-                      disabled={submitting}
-                      rows={4}
-                      value={formData.business}
-                      onChange={e => setFormData(prev => ({ ...prev, business: e.target.value }))}
-                      className={`${inputClass} resize-none`}
-                      placeholder="What you do, what you'd build with the API, and any integrations you need."
-                    />
-                  </div>
-                </>
-              )}
-
-              {errorMessage && (
-                <p className="text-sm text-red-600" role="alert">
-                  {errorMessage}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 mt-1 bg-neutral-900 text-white rounded-md font-medium hover:bg-black transition-colors text-sm tracking-wide flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {submitting ? (
+                {tool === "api" && (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> Submitting
-                  </>
-                ) : (
-                  <>
-                    {config.ctaLabel}
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <div>
+                      <label htmlFor="company" className="text-sm font-medium">Company</label>
+                      <input id="company" name="company" autoComplete="organization" required maxLength={200} className={fieldClass} />
+                    </div>
+                    <div>
+                      <label htmlFor="business" className="text-sm font-medium">What would you build with the API?</label>
+                      <textarea id="business" name="business" rows={4} required maxLength={2000} className={fieldClass} />
+                    </div>
                   </>
                 )}
-              </button>
 
-              <p className="text-[12px] text-neutral-500 leading-relaxed">
+                {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                <button type="submit" className="editorial-button w-full sm:w-auto">
+                  {submitting ? "Submitting…" : copy.submit}
+                </button>
+              </fieldset>
+
+              <p className="mt-4 text-xs leading-relaxed text-neutral-600">
                 By signing up, you agree to our{" "}
-                <Link href="/terms" className="underline underline-offset-2 hover:text-neutral-900 transition-colors">
-                  Terms
-                </Link>{" "}
-                and{" "}
-                <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-900 transition-colors">
-                  Privacy Policy
-                </Link>
-                .
+                <Link href="/terms" className="text-neutral-950 underline underline-offset-2">Terms</Link>
+                {" "}and{" "}
+                <Link href="/privacy" className="text-neutral-950 underline underline-offset-2">Privacy Policy</Link>.
               </p>
             </form>
           )}
-
-          {!submitted && (
-            <div className="mt-12 pt-8 border-t border-neutral-200">
-              <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-neutral-500 mb-3">
-                What you get
-              </p>
-              <ul>
-                {config.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="py-3 border-b border-neutral-200 text-sm text-neutral-700 font-normal leading-relaxed"
-                  >
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              {tool === "api" && (
-                <Link
-                  href="/docs"
-                  className="group inline-flex items-center gap-1.5 mt-6 text-sm font-medium text-neutral-700 hover:text-neutral-900 transition-colors"
-                >
-                  Read the docs while you wait
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              )}
-            </div>
-          )}
         </div>
-      </section>
-
+      </main>
       <Footer />
     </div>
   );
-};
-
-export default SignUp;
+}

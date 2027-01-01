@@ -197,7 +197,6 @@ const InternshipsPage: FC = () => {
           <CareerRoleBanner title={selectedRole ? selectedRole.title : "Explore an internship."} />
           <motion.header key={selectedRole?.slug ?? "selection"} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mt-8 grid gap-8 border-b border-neutral-200 pb-8 sm:mt-10 md:grid-cols-[1fr_auto] md:items-end">
             <div>
-              <p className="mb-4 text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500">{selectedRole ? `${selectedRole.team} / Internship` : "Internships at Olyxee"}</p>
               <p className="max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">{selectedRole ? selectedRole.description : "Choose a role to see what the work involves and whether it fits your interests."}</p>
               {selectedRole && <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-600"><span className="inline-flex items-center gap-2"><Briefcase className="h-4 w-4 text-neutral-900" />{selectedRole.team}</span><span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-neutral-900" />{selectedRole.location}</span>{selectedRole.level && <span>{selectedRole.level}</span>}</div>}
             </div>

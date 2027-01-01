@@ -1,11 +1,11 @@
-import { useState, useEffect, FC, useCallback } from "react";
+import { useState, useEffect, FC } from "react";
 import { useRouter } from "next/router";
-import Image from "next/image";
 import Link from "next/link";
 import SEO from "../components/SEO";
 import DocsLayout from "../layouts/DocsLayout";
 import Header from '../components/header';
-import { ArrowLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { productDocuments } from '../components/product-documents';
+import { ChevronRight } from "lucide-react";
 
 const TABS: { id: string; label: string }[] = [];
 
@@ -140,68 +140,17 @@ const Docs: FC = () => {
 export default Docs;
 
 
-type ProductRow = {
-  name: string;
-  description: string;
-  status: "available" | "private" | "early-access";
-  bg: string;
-  action:
-    | { kind: "external"; href: string; label: string }
-    | { kind: "internal"; href: string; label: string }
-    | { kind: "internal-tab"; tab: string; page: string; label: string };
-};
-
 function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => void }) {
-  const router = useRouter();
-
-  const handleBack = useCallback(() => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/");
-    }
-  }, [router]);
-
-  const products: ProductRow[] = [
-    {
-      name: "Orgni · Workflows",
-      description: "Orgni brings organizational knowledge, systems and people together for everyday work. These workflow resources cover connected systems, APIs, databases, approvals, rules, and process state.",
-      status: "early-access",
-      bg: "/images/gradient-blue-pink.webp",
-      action: { kind: "external", href: "https://workflow.olyxee.com", label: "Open operational workflows" },
-    },
-    {
-      name: "Orgni · Financial operations",
-      description: "Financial operations tools help finance teams compare, validate, and reconcile bank statements, ledgers, and accounting records with traceable evidence.",
-      status: "available",
-      bg: "/images/gradient-pastel.webp",
-      action: { kind: "external", href: "https://finance.olyxee.com", label: "Open financial operations" },
-    },
-    {
-      name: "Orgni · Context optimization",
-      description: "Context optimization resources for teams working with context across AI tools and internal copilots.",
-      status: "private",
-      bg: "/images/gradient-abstract-blue.webp",
-      action: { kind: "internal", href: "/contact", label: "Talk to us" },
-    },
-  ];
-
-  const solutions: ProductRow[] = [
-    {
-      name: "Freightics",
-      description: "Freightics is a logistics operations platform for managing customers, invoices, cross-border orders, warehouse cargo matching, shipment statuses and customer tracking — built for cross-border logistics businesses moving cargo between countries.",
-      status: "available",
-      bg: "/images/gradient-yellow-green.webp",
-      action: { kind: "external", href: "https://freightics.olyxee.com/", label: "Visit Freightics" },
-    },
-    {
-      name: "Orgni · Work across systems",
-      description: "Resources for working with workflows, approvals, business rules, data movement, and process execution across organizational systems.",
-      status: "private",
-      bg: "/images/gradient-blue.webp",
-      action: { kind: "internal", href: "/contact", label: "Talk to us" },
-    },
-  ];
+  const products = productDocuments.map(({ title, description, slug }) => ({
+    title,
+    description,
+    href: "/docs/" + slug,
+  }));
+  const solutions = [{
+    title: "FinIR",
+    description: "A financial intermediate representation for deterministic, auditable computation.",
+    href: "/research/finir",
+  }];
 
   const resources = [
     { label: "API Reference", tab: "api", page: "api-reference" },
@@ -212,85 +161,20 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
     { label: "Changelog", tab: "api", page: "changelog" },
   ];
 
-  const statusLabel: Record<ProductRow["status"], string> = {
-    available: "Available",
-    "early-access": "Early access",
-    private: "Private",
-  };
-
-  const renderRow = (product: ProductRow) => {
-    const isExternal = product.action.kind === "external";
-    const inner = (
-      <div className="flex items-start gap-5 py-6 group">
-        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden ring-1 ring-neutral-200 shrink-0">
-          <Image
-            src={product.bg}
-            alt=""
-            fill
-            sizes="64px"
-            className="object-cover"
-            aria-hidden
-          />
+  const renderRow = ({ title, description, href }: { title: string; description: string; href: string }) => (
+    <li key={href}>
+      <Link href={href} className="group flex items-center justify-between gap-4 py-4">
+        <div className="min-w-0">
+          <h3 className="font-medium text-neutral-950">{title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-600">{description}</p>
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-3 mb-1.5">
-            <h3 className="text-[15px] font-medium text-neutral-900 tracking-tight">
-              {product.name}
-            </h3>
-            <span className="text-[11px] text-neutral-400">
-              {statusLabel[product.status]}
-            </span>
-          </div>
-          <p className="text-[14px] text-neutral-500 leading-relaxed max-w-2xl">
-            {product.description}
-          </p>
-        </div>
-        <div className="shrink-0 inline-flex items-center gap-1 text-[13px] text-neutral-500 group-hover:text-neutral-900 transition-colors pt-1">
-          <span className="hidden sm:inline">{product.action.label}</span>
-          {isExternal ? (
-            <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
-          ) : (
-            <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          )}
-        </div>
-      </div>
-    );
-
-    if (product.action.kind === "external") {
-      return (
-        <a key={product.name} href={product.action.href} target="_blank" rel="noopener noreferrer" className="block border-b border-neutral-100 last:border-b-0 hover:bg-neutral-50/60 -mx-4 px-4 transition-colors">
-          {inner}
-        </a>
-      );
-    }
-    if (product.action.kind === "internal") {
-      return (
-        <Link key={product.name} href={product.action.href} className="block border-b border-neutral-100 last:border-b-0 hover:bg-neutral-50/60 -mx-4 px-4 transition-colors">
-          {inner}
-        </Link>
-      );
-    }
-    const tab = product.action.tab;
-    const page = product.action.page;
-    return (
-      <button key={product.name} type="button" onClick={() => onNavigate(tab, page)} className="block w-full text-left border-b border-neutral-100 last:border-b-0 hover:bg-neutral-50/60 -mx-4 px-4 transition-colors">
-        {inner}
-      </button>
-    );
-  };
+        <ChevronRight size={16} className="shrink-0 text-neutral-500 group-hover:text-neutral-950" aria-hidden />
+      </Link>
+    </li>
+  );
 
   return (
     <div className="max-w-3xl mx-auto px-6 sm:px-8 py-10 sm:py-16">
-      {/* Back button */}
-      <button
-        type="button"
-        onClick={handleBack}
-        className="inline-flex items-center gap-1.5 text-[13px] text-neutral-500 hover:text-neutral-900 transition-colors mb-12"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} />
-        Back
-      </button>
-
       {/* Header */}
       <div className="mb-14">
         <h1 className="text-[34px] sm:text-[40px] font-semibold text-neutral-900 tracking-[-0.02em] leading-[1.1] mb-4">
@@ -315,9 +199,9 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
         <h2 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-3">
           Products
         </h2>
-        <div className="border-t border-neutral-100">
+        <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
           {products.map(renderRow)}
-        </div>
+        </ul>
       </section>
 
       {/* Solutions */}
@@ -325,9 +209,9 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
         <h2 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-3">
           Solutions
         </h2>
-        <div className="border-t border-neutral-100">
+        <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
           {solutions.map(renderRow)}
-        </div>
+        </ul>
       </section>
 
       {/* Resources */}

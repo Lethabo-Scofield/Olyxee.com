@@ -145,10 +145,6 @@ function RolesSection() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:sticky lg:top-28 lg:self-start"
             >
-              <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.18em] mb-4">
-                Teams
-              </p>
-
               {/* Mobile: dropdown */}
               <div className="lg:hidden relative">
                 <select
@@ -170,7 +166,7 @@ function RolesSection() {
               </div>
 
               {/* Desktop: vertical nav */}
-              <nav className="hidden lg:flex flex-col">
+              <nav className="hidden lg:flex flex-col" aria-label="Filter roles by team">
                 {["All", ...visibleTeams].map(team => (
                   <button
                     key={team}
@@ -294,7 +290,6 @@ function EmergingTalentSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1 }}
           >
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-4">Early career</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 mb-6">
               Emerging talent
             </h2>
