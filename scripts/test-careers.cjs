@@ -123,8 +123,8 @@ async function run() {
 
   assert.deepEqual(Array.from(roles.teams), ["Research & Engineering", "Sales & Business Development"]);
   assert.deepEqual(Array.from(roles.roles, (role) => role.slug), [
-    "technical-staff-intern", "associate-member-of-technical-staff", "sales-intern",
-    "sales-development-representative", "account-executive", "business-development-manager",
+    "technical-staff-intern", "mts", "sales-intern",
+    "sales-development-representative",
   ]);
 
   for (const internship of roles.internshipRoles) {

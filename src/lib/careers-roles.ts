@@ -73,8 +73,8 @@ export const roles: Role[] = [
     ],
   },
   {
-    slug: "associate-member-of-technical-staff",
-    title: "Associate Member of Technical Staff (AMTS)",
+    slug: "mts",
+    title: "Member of Technical Staff",
     team: TECHNICAL,
     type: "paid",
     level: "Entry-level",
@@ -126,43 +126,6 @@ export const roles: Role[] = [
       "Ability to use outreach and qualification results to improve prospecting.",
     ],
     questions: salesQuestions("Describe a prospecting or qualification example", "Explain how you identified prospects, contacted them and measured the outcome."),
-  },
-  {
-    slug: "account-executive",
-    title: "Account Executive",
-    team: COMMERCIAL,
-    type: "paid",
-    location: "Remote",
-    description: "Manage qualified opportunities from discovery through close, acquire paying customers and grow monthly recurring revenue.",
-    responsibilities: [
-      "Run discovery calls and product demonstrations around customer needs.",
-      "Develop proposals, negotiate commercial terms and close qualified opportunities.",
-      "Track conversion, customer acquisition and monthly recurring revenue, and keep forecasts current.",
-    ],
-    requirements: [
-      "Experience selling B2B products and managing a sales cycle through close.",
-      "Ability to explain technical products to business and technical buyers.",
-      "Examples of sales outcomes you can quantify and explain.",
-    ],
-    questions: salesQuestions("Describe a deal you helped close", "Explain your role in discovery, demonstration or negotiation and share the outcome where possible."),
-  },
-  {
-    slug: "business-development-manager",
-    title: "Business Development Manager",
-    team: COMMERCIAL,
-    type: "paid",
-    description: "Identify new markets and build strategic partnerships that expand product adoption and produce recurring revenue.",
-    responsibilities: [
-      "Assess new markets and identify partners with a path to customer acquisition.",
-      "Develop and negotiate commercial partnerships and agree on measurable goals.",
-      "Track partner-sourced opportunities, paying customers and recurring revenue.",
-    ],
-    requirements: [
-      "Experience developing commercial partnerships or opening new markets.",
-      "Ability to assess market opportunities and negotiate mutual commercial value.",
-      "Evidence of turning relationships into qualified opportunities or revenue.",
-    ],
-    questions: salesQuestions("Describe a commercial partnership you developed", "Explain how you identified the opportunity, developed the relationship and measured its results."),
   },
 ];
 

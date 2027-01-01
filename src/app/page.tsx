@@ -167,23 +167,23 @@ function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
-    <section ref={ref} aria-label="Hero" className="relative w-full min-h-[100svh] flex flex-col items-center justify-center px-4 md:px-8 lg:px-16 overflow-hidden">
+    <section ref={ref} aria-label="Hero" className="relative flex w-full flex-col items-center justify-center overflow-hidden px-5 pt-28 pb-10 sm:px-8 sm:pt-32 sm:pb-14 lg:min-h-[100svh] lg:px-12">
       <div className="absolute inset-0 w-full h-full">
         <Image src="/hero-bg.webp" alt="" fill className="object-cover" priority sizes="100vw" />
       </div>
 
-      <motion.div style={mounted ? { y, opacity } : undefined} className="relative z-10 text-center max-w-5xl mx-auto pt-24 sm:pt-28">
+      <motion.div style={mounted ? { y, opacity } : undefined} className="relative z-10 mx-auto w-full max-w-6xl text-center">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="font-serif text-neutral-900 leading-[1.04] tracking-tight px-1 sm:px-0 text-center text-[clamp(1.35rem,5.6vw,3rem)] sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+          className="text-balance font-serif text-[clamp(2rem,6.8vw,5.5rem)] leading-[1.04] tracking-tight text-neutral-900"
         >
-          <span className="block whitespace-nowrap">Research and Infrastructure</span>
-          <span className="block whitespace-nowrap">
+          <span className="block">Research and Infrastructure</span>
+          <span className="block">
             for the future of{" "}
             <span
-              className="block sm:inline whitespace-nowrap font-handwritten text-blue-600 font-semibold tracking-tight"
+              className="block sm:inline font-handwritten text-blue-600 font-semibold tracking-tight"
               style={{ fontFamily: "var(--font-handwritten), cursive" }}
             >
               intelligent computing
@@ -193,7 +193,7 @@ function HeroSection() {
       </motion.div>
 
       <motion.div
-        className="relative z-10 w-full max-w-5xl mt-10 mb-8 px-2 sm:px-0"
+        className="relative z-10 mt-7 w-full max-w-5xl sm:mt-10 lg:mt-12"
         initial={{ opacity: 0, y: 60, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1.2, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -207,7 +207,7 @@ function HeroSection() {
             aria-hidden="true"
           />
           <div className="absolute inset-0 rounded-2xl sm:rounded-3xl pointer-events-none ring-1 ring-inset ring-black/5" />
-          <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-20">
+          <div className="absolute bottom-2 right-2 sm:bottom-5 sm:right-5 z-20">
             <Link
               href="/research"
               className="group inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-7 sm:py-3.5 bg-[#0a1330] text-white rounded-full font-medium hover:bg-[#050a1c] transition-all text-xs sm:text-sm tracking-wide shadow-lg shadow-[#0a1330]/30 border border-[#1a2a5c]/50"
@@ -347,8 +347,8 @@ function LogoStrip() {
 
 function ResearchAreas() {
   return (
-    <section id="research" className="py-24 sm:py-36 lg:py-44 bg-white scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="research" className="bg-white py-14 sm:py-20 lg:py-24 scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -356,8 +356,9 @@ function ResearchAreas() {
           transition={{ duration: 0.8 }}
           className="max-w-4xl mx-auto text-center"
         >
-          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-neutral-900 text-balance">
-            Beyond today&rsquo;s approaches to <span className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent">artificial intelligence.</span>
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-balance">
+            <span className="bg-gradient-to-r from-[#6a94ba] to-[#527eaf] bg-clip-text text-transparent">Beyond today&rsquo;s approaches to</span>{" "}
+            <span className="bg-gradient-to-r from-[#274c80] to-[#16396b] bg-clip-text text-transparent">artificial intelligence.</span>
           </h2>
         </motion.div>
       </div>
@@ -550,8 +551,8 @@ function CourierLoopSection() {
 function OrgniSection() {
   const ease = [0.25, 0.1, 0.25, 1] as const;
   return (
-    <section id="orgni" className="bg-white border-y border-neutral-100 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-32 lg:pt-40">
+    <section id="orgni" className="bg-white py-12 sm:py-16 lg:py-20 scroll-mt-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -559,7 +560,8 @@ function OrgniSection() {
           transition={{ duration: 0.7, ease }}
         >
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-900 tracking-tight leading-[1.05] max-w-2xl">
-            Intelligent computing for <em className="text-blue-600 not-italic">everyday work.</em>
+            <span className="bg-gradient-to-r from-[#6a94ba] to-[#527eaf] bg-clip-text text-transparent">Intelligent Computing for</span>{" "}
+            <span className="bg-gradient-to-r from-[#274c80] to-[#16396b] bg-clip-text text-transparent">Freight Forwarders</span>
           </h2>
         </motion.div>
 
@@ -568,12 +570,12 @@ function OrgniSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease }}
-          className="relative mt-10 sm:mt-14 mb-10 sm:mb-14"
+          className="relative my-6 sm:my-9 lg:my-12"
         >
           <div className="relative overflow-hidden rounded-lg ring-1 ring-neutral-200/80">
             <Image
-              src="/images/orgni-teams-finance.webp"
-              alt="Orgni in a Microsoft Teams Finance chat: asked to unblock a close pack, it finds the missing file, checks the numbers across Outlook, SharePoint, SAP and Calendar, and lists the sources found"
+              src="/images/freightics-shipping.webp"
+              alt="Freightics shipment tracking screen with a route map, shipment activity and carrier details"
               width={1672}
               height={941}
               className="block w-full h-auto"
@@ -583,21 +585,15 @@ function OrgniSection() {
           </div>
         </motion.div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 pb-20 sm:pb-28">
-        <p className="font-serif text-2xl sm:text-3xl tracking-tight text-neutral-900">
-          Help your team find what they need.
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex justify-end">
           <a
-            href="https://orgni.olyxee.com/"
+            href="https://freightics.olyxee.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-white bg-neutral-900 hover:bg-black px-6 py-3 rounded-full transition-colors"
+            className="inline-flex min-h-11 items-center rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-black"
           >
-            Learn about Orgni
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            Learn about Freightics
           </a>
-        </div>
         </div>
       </div>
     </section>
@@ -798,8 +794,8 @@ function TeamsAvailabilitySection() {
 
 function VideoShowcaseSection() {
   return (
-    <div id="in-motion" className="bg-white px-2 pb-6 pt-4 sm:px-3 sm:pb-10 sm:pt-6">
-      <div className="flex flex-col items-center justify-center mx-auto max-w-4xl gap-6 rounded-3xl bg-neutral-100 px-6 py-12 text-center sm:rounded-[2rem] sm:py-16">
+    <div id="in-motion" className="bg-white px-5 pt-5 pb-12 sm:px-8 sm:pt-8 sm:pb-16 lg:px-12">
+      <div className="flex flex-col items-center justify-center mx-auto max-w-4xl gap-5 rounded-3xl bg-neutral-100 px-5 py-9 text-center sm:gap-6 sm:rounded-[2rem] sm:px-8 sm:py-14">
         <h2 className="font-serif text-2xl sm:text-4xl tracking-tight text-neutral-900 max-w-2xl mx-auto leading-[1.15] text-balance">
           Advancing the foundations of intelligent computing.
         </h2>
@@ -827,14 +823,14 @@ const LATEST_RELEASE = {
 function LatestReleaseSection() {
   const release = LATEST_RELEASE;
   return (
-    <section id="research-outputs" className="py-20 sm:py-28 bg-white border-t border-neutral-200/70 scroll-mt-24" aria-labelledby="latest-release-heading">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="research-outputs" className="bg-white py-12 sm:py-16 lg:py-20 scroll-mt-24" aria-labelledby="latest-release-heading">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-10 sm:mb-14 flex flex-wrap items-end justify-between gap-4"
+          className="mb-6 flex flex-col items-start gap-3 sm:mb-9 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
         >
           <div>
             <h2 id="latest-release-heading" className="font-serif text-3xl sm:text-5xl tracking-tight text-neutral-900 max-w-2xl">
@@ -843,14 +839,14 @@ function LatestReleaseSection() {
           </div>
           <Link
             href="/research"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-neutral-900 transition-colors"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-neutral-900 transition-colors"
           >
             View all research
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden />
           </Link>
         </motion.div>
 
-        <div className="grid items-start gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
           {[
             {
               href: "/research/news/olyxee-and-blackroid-advance-intelligent-computing",
@@ -890,19 +886,19 @@ function LatestReleaseSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.05 * (i + 1) }}
             >
-              <Link href={item.href} className="group block">
-                <div className="overflow-hidden rounded-2xl bg-neutral-100">
+              <Link href={item.href} className="group block h-full">
+                <div className="aspect-video overflow-hidden bg-neutral-100">
                   <Image
                     src={item.image}
                     alt={item.alt}
                     width={item.w}
                     height={item.h}
                     unoptimized
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="block h-full w-full object-cover"
                   />
                 </div>
-                <div className="mt-5 flex items-center gap-2 text-sm text-neutral-500">
+                <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-500">
                   <span className="font-medium text-neutral-900">{item.label}</span>
                   {item.date && (
                     <>
@@ -911,7 +907,7 @@ function LatestReleaseSection() {
                     </>
                   )}
                 </div>
-                <h3 className="mt-2 max-w-xl text-lg font-medium leading-snug tracking-[-0.01em] text-neutral-900 sm:text-xl">
+                <h3 className="mt-2 max-w-xl text-lg font-medium leading-snug tracking-[-0.01em] text-neutral-900 transition-colors group-hover:text-blue-800 sm:text-xl">
                   {item.title}
                 </h3>
               </Link>
