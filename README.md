@@ -30,6 +30,7 @@ The Replit workflow `Start application` runs `npm run dev` for you automatically
 | ----------------- | ----------------------------------------------------------- |
 | `DATABASE_URL`    | PostgreSQL connection string (internship verification and platform account DB) |
 | `RESEND_API_KEY`  | Waitlist signups via Resend                                 |
+| `RESEND_NEWSLETTER_SEGMENT_ID` | Resend segment for footer subscriptions. The Resend API key must allow Contacts access. |
 | `STRIPE_*`        | Stripe API keys (only if exercising payment flows)          |
 
 Secrets are managed through the Replit Secrets pane, not committed to the repo.

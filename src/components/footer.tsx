@@ -1,203 +1,115 @@
-'use client';
+"use client";
 
-import Link from "next/link";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { Twitter, Linkedin, Youtube, Instagram, Facebook, ArrowUpRight } from "lucide-react";
-import type { SVGProps } from "react";
+import Link from "next/link";
+import NewsletterSignup from "./newsletter-signup";
+import { navigation } from "@/lib/site-navigation";
 
-const HuggingFaceIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    {...props}
-  >
-    <circle cx="12" cy="12" r="9" />
-    <circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
-    <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
-    <path d="M8.5 15c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8" />
-    <path d="M5 13c-.7-.2-1.3.4-1.1 1.1.2.7.9 1.1 1.6.9" />
-    <path d="M19 13c.7-.2 1.3.4 1.1 1.1-.2.7-.9 1.1-1.6.9" />
-  </svg>
-);
+const columns = [
+  ...navigation,
+  { label: "Resources and policies", links: [
+    { title: "Support", href: "/support" },
+    { title: "Privacy policy", href: "/privacy" },
+    { title: "Terms of service", href: "/terms" },
+    { title: "Security", href: "/security" },
+    { title: "Compliance", href: "/compliance" },
+    { title: "Cookie policy", href: "/cookie-policy" },
+  ] },
+];
 
-const footerData = {
-  tagline: "Research and Infrastructure for the Future of Intelligent Computing",
-  columns: [
-    {
-      title: "Products",
-      links: [
-        { name: "Orgni", href: "https://orgni.olyxee.com", external: true },
-        { name: "Freightics", href: "https://freightics.olyxee.com/", external: true },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { name: "Pricing", href: "/pricing" },
-        { name: "Documentation", href: "/docs" },
-        { name: "API Reference", href: "/docs?tab=api&page=api-reference" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About", href: "/about" },
-        { name: "Careers", href: "/careers" },
-        { name: "Brand Guidelines", href: "/brand" },
-        { name: "Stories", href: "/stories" },
-        { name: "Contact", href: "/contact" },
-      ],
-    },
-    {
-      title: "Terms & Policies",
-      links: [
-        { name: "Privacy Policy", href: "/privacy" },
-        { name: "Terms of Service", href: "/terms" },
-        { name: "Security", href: "/security" },
-        { name: "Compliance", href: "/compliance" },
-        { name: "Cookie Policy", href: "/cookie-policy" },
-      ],
-    },
-  ],
-  socials: [
-    { name: "Twitter", href: "https://twitter.com/Olyxee", icon: Twitter },
-    { name: "YouTube", href: "https://www.youtube.com/@Olyxee", icon: Youtube },
-    { name: "LinkedIn", href: "https://www.linkedin.com/company/olyxee", icon: Linkedin },
-    { name: "Instagram", href: "https://www.instagram.com/olyxee", icon: Instagram },
-    { name: "Facebook", href: "https://www.facebook.com/olyxee", icon: Facebook },
-    { name: "Hugging Face", href: "https://huggingface.co/Olyxee", icon: HuggingFaceIcon },
-  ],
-};
+const socials = [
+  ["X", "https://twitter.com/Olyxee"],
+  ["YouTube", "https://www.youtube.com/@Olyxee"],
+  ["LinkedIn", "https://www.linkedin.com/company/olyxee"],
+  ["Instagram", "https://www.instagram.com/olyxee"],
+  ["Facebook", "https://www.facebook.com/olyxee"],
+  ["Hugging Face", "https://huggingface.co/Olyxee"],
+] as const;
 
-type FooterVariant = "dark" | "light";
-
-interface FooterProps {
-  variant?: FooterVariant;
-}
-
-export default function Footer({ variant = "light" }: FooterProps) {
+export default function Footer({ variant = "light" }: { variant?: "light" | "dark" }) {
+  const options = useRef<HTMLDialogElement>(null);
+  const footerButton = useRef<HTMLButtonElement>(null);
+  const [preference, setPreference] = useState("");
   const isLight = variant === "light";
+  const muted = isLight ? "text-neutral-600" : "text-neutral-400";
+  const divider = isLight ? "border-neutral-200" : "border-neutral-800";
 
-  const styles = isLight
-    ? {
-        wrapper: "bg-white text-neutral-900",
-        card: "bg-neutral-100 bg-cover bg-center ring-1 ring-neutral-200/70",
-        columnTitle: "text-neutral-500",
-        link: "text-neutral-900 hover:text-neutral-500",
-        cardTitle: "text-white/75",
-        cardLink: "text-white hover:text-white/70",
-        divider: "border-neutral-200",
-        copyright: "text-neutral-500",
-        social: "text-neutral-900 hover:text-neutral-500",
-      }
-    : {
-        wrapper: "bg-neutral-950 text-white",
-        card: "bg-white/[0.05] ring-1 ring-white/10",
-        columnTitle: "text-white/50",
-        link: "text-white hover:text-white/60",
-        cardTitle: "text-white/50",
-        cardLink: "text-white hover:text-white/60",
-        divider: "border-white/10",
-        copyright: "text-white/55",
-        social: "text-white hover:text-white/60",
-      };
+  function openPreferences() {
+    try {
+      setPreference(localStorage.getItem("cookie-consent") ?? "");
+    } catch {
+      setPreference("");
+    }
+    options.current?.showModal();
+  }
+
+  function savePreference(choice: "accepted" | "declined") {
+    try {
+      localStorage.setItem("cookie-consent", choice);
+      window.dispatchEvent(new Event("olyxee-cookie-preference"));
+    } finally {
+      options.current?.close();
+    }
+  }
 
   return (
-    <footer className={styles.wrapper} aria-label="Site footer">
-      <div className="px-2 pt-2 sm:px-3 sm:pt-3">
-        {/* === Link card: wide, with a small gutter either side === */}
-        <div
-          className={`rounded-3xl sm:rounded-[2rem] ${styles.card}`}
-          style={isLight ? { backgroundImage: "url(/images/footer-bg.webp?v=2)" } : undefined}
-        >
-         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-16 pb-12 sm:pb-14">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 sm:gap-x-8 gap-y-12">
-            {footerData.columns.map((column) => (
-              <div key={column.title}>
-                <h3 className={`text-sm font-medium ${styles.cardTitle} mb-5`}>
-                  {column.title}
-                </h3>
-                <ul className="space-y-3">
-                  {column.links.map((link) => {
-                    const content = (
-                      <span className="inline-flex items-center gap-1.5">
-                        {link.name}
-                        {"external" in link && link.external && (
-                          <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden />
-                        )}
-                      </span>
-                    );
-                    return (
-                      <li key={link.name}>
-                        {"external" in link && link.external ? (
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`text-sm ${styles.cardLink} transition-colors`}
-                          >
-                            {content}
-                          </a>
-                        ) : (
-                          <Link
-                            href={link.href}
-                            className={`text-sm ${styles.cardLink} transition-colors`}
-                          >
-                            {content}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+    <footer aria-label="Site footer" className={isLight ? "bg-white text-neutral-950" : "bg-neutral-950 text-white"}>
+      <div className="editorial-shell pt-12 sm:pt-16">
+        <div className="mb-9 grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2 text-base font-medium">
+              <Image src="/Logo/Olyxee_Logo_Knockout.png" alt="" width={28} height={28} unoptimized />
+              Olyxee
+            </Link>
+            <p className={`mt-3 max-w-xs text-sm ${muted}`}>Research and Infrastructure for the Future of Intelligent Computing</p>
           </div>
-         </div>
+          <NewsletterSignup dark={!isLight} />
+        </div>
+
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-5 gap-y-8 pb-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
+          {columns.map(({ label, links }) => (
+            <div key={label} className="min-w-0">
+              <h2 className={`mb-4 text-sm font-medium ${muted}`}>{label}</h2>
+              <ul className="space-y-2.5">
+                {links.map(({ title, href }) => (
+                  <li key={href}><Link className="text-sm leading-relaxed hover:opacity-70" href={href}>{title}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className={`flex flex-col gap-5 border-t py-6 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between ${divider}`}>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className={muted} suppressHydrationWarning>© {new Date().getFullYear()} Olyxee</span>
+            <button ref={footerButton} type="button" onClick={openPreferences}>Cookie preferences</button>
+            <span className={muted} lang="en">English</span>
+          </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Social media">
+            {socials.map(([title, href]) => (
+              <li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{title}</a></li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        {/* === Bottom bar (outside the card) === */}
-        <div className="py-6 sm:py-8 flex flex-col-reverse sm:flex-row items-center sm:justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 justify-center sm:justify-start">
-            <Link href="/" className="flex items-center gap-2">
-              <Image src="/Logo/Olyxee_Logo.png" alt="Olyxee" width={20} height={20} className="w-5 h-5" />
-              <span className={`text-sm ${styles.copyright}`} suppressHydrationWarning>
-                &copy; {new Date().getFullYear()} Olyxee
-              </span>
-            </Link>
-            <Link href="/privacy" className={`text-sm ${styles.link} transition-colors`}>
-              Privacy
-            </Link>
-            <Link href="/terms" className={`text-sm ${styles.link} transition-colors`}>
-              Terms
-            </Link>
+      <dialog ref={options} className="editorial-search" aria-labelledby="footer-cookie-heading"
+        onClose={() => footerButton.current?.focus()}>
+        <div className="editorial-search__body">
+          <div className="editorial-search__heading">
+            <h2 id="footer-cookie-heading">Cookie preferences</h2>
+            <button type="button" onClick={() => options.current?.close()}>Close</button>
           </div>
-          <div className="flex items-center gap-4">
-            {footerData.socials.map((social) => {
-              const SocialIcon = social.icon;
-              return (
-                <a
-                  href={social.href}
-                  key={social.name}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className={`transition-colors ${styles.social}`}
-                >
-                  <SocialIcon className="h-4 w-4" />
-                </a>
-              );
-            })}
+          <p className="text-sm text-neutral-600">
+            {preference ? `Optional cookies are currently ${preference === "accepted" ? "allowed" : "declined"}.` : "Choose whether to allow optional cookies."}
+          </p>
+          <div className="mt-4 flex flex-wrap justify-end gap-2">
+            <button type="button" className="editorial-button editorial-button--quiet" onClick={() => savePreference("declined")}>Decline</button>
+            <button type="button" className="editorial-button" onClick={() => savePreference("accepted")}>Accept</button>
           </div>
         </div>
-      </div>
+      </dialog>
     </footer>
   );
 }
