@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   redirects: async () => [
+    { source: "/blog/:path*", destination: "/research", permanent: true },
+    { source: "/enterprise/robotics/:path*", destination: "/enterprise", permanent: true },
     {
       source: "/products/ordo",
       destination: "https://orgni.olyxee.com",

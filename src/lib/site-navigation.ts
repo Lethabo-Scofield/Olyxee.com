@@ -5,7 +5,6 @@ export const navigation: NavigationGroup[] = [
     { title: "Research overview", href: "/research" },
     { title: "Research lab", href: "/lab" },
     { title: "Research directions", href: "/technology" },
-    { title: "Blog", href: "/blog" },
   ] },
   { label: "About", href: "/about", links: [] },
   { label: "Business", href: "/enterprise", links: [
