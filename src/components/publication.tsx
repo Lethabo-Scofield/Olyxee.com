@@ -13,21 +13,23 @@ export type PublicationReference = {
   accessed?: string;
 };
 
-export function PublicationHeader({ category, title, subtitle, date, revised, byline }: {
-  category: string; title: string; subtitle?: string; date?: string; revised?: string; byline?: ReactNode;
+export function PublicationHeader({ category, title, date, revised }: {
+  category: string; title: string; date?: string; revised?: string;
 }) {
   return (
     <header className="mx-auto max-w-[760px]">
-      <p className="text-sm font-medium text-neutral-600">{category}</p>
-      <h1 className="mt-4 text-balance text-[34px] font-medium leading-[1.12] tracking-tight text-neutral-950 sm:text-[48px] lg:text-[52px]">{title}</h1>
-      {subtitle && <p className="mt-5 max-w-[680px] text-lg leading-relaxed text-neutral-700">{subtitle}</p>}
-      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-600">
-        {byline && <span>{byline}</span>}
-        {date && <time dateTime={date}>{formatDate(date)}</time>}
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-neutral-600">
+        <span className="font-medium">{category}</span>
+        {date && <><span aria-hidden="true">·</span><time dateTime={date}>{formatDate(date)}</time></>}
         {revised && revised !== date && <span>Updated <time dateTime={revised}>{formatDate(revised)}</time></span>}
       </div>
+      <h1 className="mt-2 text-balance text-[34px] font-medium leading-[1.12] tracking-tight text-neutral-950 sm:text-[48px] lg:text-[52px]">{title}</h1>
     </header>
   );
+}
+
+export function PublicationByline({ children }: { children: ReactNode }) {
+  return <p className="text-sm text-neutral-600">{children}</p>;
 }
 
 function formatDate(date: string) {
@@ -83,7 +85,7 @@ export function PublicationFooter({ path, title, related }: {
 }) {
   const email = "mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent("https://olyxee.com" + path);
   return (
-    <aside className="mt-14 border-t border-neutral-200 pt-8" aria-label="Publication links">
+    <aside className="mt-9 border-t border-neutral-200 pt-5" aria-label="Publication links">
       {related.length > 0 && <>
         <h2 className="mb-4 text-2xl font-medium">Related publications</h2>
         <ul className="space-y-2">

@@ -244,10 +244,10 @@ const Blog: FC = () => {
 
               <div className="prose-custom">
                 {featuredPost.content?.slice(0, 1).map((section) => (
-                  <div key={section.heading} className="mb-10">
+                  <div key={section.heading} className="mb-7">
                     <h3 className="text-xl font-semibold text-neutral-900 mb-4 tracking-tight">{section.heading}</h3>
                     {section.body.split("\n\n").map((para, i) => (
-                      <p key={i} className="text-neutral-700 leading-[1.75] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
+                      <p key={i} className="text-neutral-700 leading-[1.6] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
                     ))}
                   </div>
                 ))}
@@ -279,10 +279,10 @@ const Blog: FC = () => {
                       transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
                     >
                       {featuredPost.content?.slice(1).map((section) => (
-                        <div key={section.heading} className="mb-10">
+                        <div key={section.heading} className="mb-7">
                           <h3 className="text-xl font-semibold text-neutral-900 mb-4 tracking-tight">{section.heading}</h3>
                           {section.body.split("\n\n").map((para, i) => (
-                            <p key={i} className="text-neutral-700 leading-[1.75] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
+                            <p key={i} className="text-neutral-700 leading-[1.6] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
                           ))}
                         </div>
                       ))}

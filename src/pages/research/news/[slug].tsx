@@ -1,7 +1,7 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { PublicationFooter, PublicationHeader, PublicationReferences } from "../../../components/publication";
+import { PublicationByline, PublicationFooter, PublicationHeader, PublicationReferences } from "../../../components/publication";
 import SEO from "../../../components/SEO";
 import Header from "../../../components/header";
 import Footer from "../../../components/footer";
@@ -107,19 +107,17 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
       />
       <Header />
       <main>
-        <article className="px-5 pb-24 pt-28 sm:px-8 sm:pb-32 sm:pt-36">
+        <article className="px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28">
           <div className="mx-auto max-w-[920px]">
             <PublicationHeader
               category={publicationCategory(entry)}
               title={headline}
-              subtitle={entry.deck}
               date={entry.date}
               revised={entry.revised}
-              byline={<>{entry.authors} · {readingTime} min read</>}
             />
 
             {entry.coverImage && (
-              <figure className="mt-12 sm:mt-14">
+              <figure className="mx-auto mt-4 max-w-[760px]">
                 <Image
                   src={entry.coverImage}
                   alt={entry.coverAlt ?? entry.title}
@@ -131,24 +129,25 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
               </figure>
             )}
 
-            <div className="mx-auto mt-14 max-w-[760px] sm:mt-16">
+            <div className="mx-auto mt-4 max-w-[760px]">
+              <div className="mb-5"><PublicationByline>{entry.authors} · {readingTime} min read</PublicationByline></div>
               {entry.articleSections?.map((section, sectionIndex) => (
                 <section
                   key={`${section.heading ?? "introduction"}-${sectionIndex}`}
-                  className={sectionIndex === 0 ? "" : "mt-14 sm:mt-16"}
+                  className={sectionIndex === 0 ? "" : "mt-6 sm:mt-7"}
                 >
                   {section.heading && (
-                    <h2 className="mb-7 text-[1.65rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#1d1d1f] sm:text-[1.9rem]">
+                    <h2 className="mb-3 text-[1.65rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[#1d1d1f] sm:text-[1.9rem]">
                       {section.heading}
                     </h2>
                   )}
-                  <div className="space-y-7 text-[17px] leading-[1.8] text-[#3a3a3c] sm:text-[18px]">
+                  <div className="space-y-4 text-[17px] leading-[1.6] text-[#303030]">
                     {section.paragraphs.map((paragraph, paragraphIndex) => (
                       <p
                         key={`${sectionIndex}-${paragraphIndex}`}
                         className={
                           typeof paragraph !== "string" && paragraph.emphasis
-                            ? "border-l-2 border-[#1d1d1f] py-1 pl-5 text-[1.2rem] font-medium leading-[1.55] tracking-[-0.01em] text-[#1d1d1f] sm:text-[1.35rem]"
+                            ? "font-medium text-neutral-950"
                             : undefined
                         }
                       >
@@ -157,11 +156,11 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
                     ))}
                   </div>
                   {section.quote && (
-                    <blockquote className="my-12 border-l-2 border-[#1d1d1f] pl-6 sm:my-14 sm:pl-8">
-                      <p className="text-[1.25rem] leading-[1.55] tracking-[-0.015em] text-[#1d1d1f] sm:text-[1.4rem]">
+                    <blockquote className="my-6 sm:my-8">
+                      <p className="text-[19px] font-medium leading-snug text-neutral-950 sm:text-xl">
                         “{section.quote.text}”
                       </p>
-                      <footer className="mt-6">
+                      <footer className="mt-3">
                         <a
                           href={section.quote.href}
                           target="_blank"
@@ -177,7 +176,7 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
                     </blockquote>
                   )}
                   {section.image && (
-                    <figure className="my-12 sm:my-14">
+                    <figure className="my-7 sm:my-8">
                       <Image
                         src={section.image.src}
                         alt={section.image.alt}

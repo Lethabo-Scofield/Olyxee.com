@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import SEO from "../components/SEO";
 import Header from "../components/header";
@@ -9,23 +8,18 @@ import { publicationCategories, publicationCategory, researchEntries, type Resea
 const pageSize = 6;
 const description = "Research, technical releases, company announcements and selected external publications on intelligent computing.";
 
-function PublicationCard({ entry, featured = false }: { entry: ResearchEntry; featured?: boolean }) {
+function PublicationCard({ entry }: { entry: ResearchEntry }) {
   return (
     <article>
-      <Link href={entry.url} className={featured ? "group block max-w-4xl" : "group grid gap-2 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 sm:py-6"}>
-        {featured && entry.coverImage && (
-          <div className="relative aspect-video overflow-hidden bg-neutral-100">
-            <Image src={entry.coverImage} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
-          </div>
-        )}
-        <p className={featured ? "mt-4 flex flex-wrap gap-x-3 text-sm text-neutral-600" : "flex flex-wrap gap-x-3 text-sm text-neutral-600 sm:flex-col sm:gap-1"}>
-            <span>{publicationCategory(entry)}</span>
-            <time dateTime={entry.date}>{entry.month} {entry.year}</time>
-            {entry.source !== "Olyxee" && <span>External research · {entry.venue}</span>}
+      <Link href={entry.url} className="group grid gap-2 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 sm:py-6">
+        <p className="flex flex-wrap gap-x-3 text-sm text-neutral-600 sm:flex-col sm:gap-1">
+          <span>{publicationCategory(entry)}</span>
+          <time dateTime={entry.date}>{entry.month} {entry.year}</time>
+          {entry.source !== "Olyxee" && <span>External research · {entry.venue}</span>}
         </p>
-        <div className={featured ? "mt-2" : undefined}>
-          <h3 className={"text-balance font-medium leading-tight group-hover:text-neutral-600 " + (featured ? "text-2xl lg:text-4xl" : "text-xl")}>{entry.title}</h3>
-          {!featured && <p className="mt-3 max-w-xl leading-relaxed text-neutral-600">{entry.description}</p>}
+        <div>
+          <h3 className="text-balance text-xl font-medium leading-tight group-hover:text-neutral-600">{entry.title}</h3>
+          <p className="mt-3 max-w-xl leading-relaxed text-neutral-600">{entry.description}</p>
         </div>
       </Link>
     </article>
@@ -37,7 +31,6 @@ export default function Research() {
   const [query, setQuery] = useState("");
   const [oldestFirst, setOldestFirst] = useState(false);
   const [limit, setLimit] = useState(pageSize);
-  const featured = researchEntries.find((entry) => entry.featured);
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const results = researchEntries.filter((entry) => {
     const classification = publicationCategory(entry);
@@ -69,16 +62,8 @@ export default function Research() {
         <h1 className="text-4xl font-medium tracking-tight sm:text-[56px]">Research</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">{description}</p>
 
-        <a href="#archive" className="mt-5 inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline">Browse publications <span aria-hidden="true" className="ml-2">↓</span></a>
 
-        {featured && (
-          <section className="mt-14 sm:mt-20" aria-labelledby="featured-heading">
-            <h2 id="featured-heading" className="mb-6 text-2xl font-medium tracking-tight">Featured publication</h2>
-            <PublicationCard entry={featured} featured />
-          </section>
-        )}
-
-        <section id="archive" className="mt-16 scroll-mt-24 sm:mt-24" aria-labelledby="archive-heading">
+        <section id="archive" className="mt-10 scroll-mt-24 sm:mt-14" aria-labelledby="archive-heading">
           <h2 id="archive-heading" className="text-2xl font-medium tracking-tight sm:text-3xl">Latest publications</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-3xl sm:grid-cols-[2fr_1fr_1fr]">
             <label className="col-span-2 grid gap-2 text-sm font-medium sm:col-span-1">

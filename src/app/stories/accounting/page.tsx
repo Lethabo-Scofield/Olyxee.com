@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import { PublicationFooter, PublicationHeader } from "@/components/publication";
+import { PublicationByline, PublicationFooter, PublicationHeader } from "@/components/publication";
 
 export default function AccountingStory() {
   return (
@@ -14,18 +14,18 @@ export default function AccountingStory() {
       <div className="grain" />
       <Header />
 
-      <main className="pt-28 sm:pt-36 pb-24 sm:pb-32">
+      <main className="pt-24 sm:pt-28 pb-16 sm:pb-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
-          <div className="mb-10">
-            <PublicationHeader category="Perspectives" title="Making the financial close understandable before automating it" date="2026-04" byline="Mid-market financial services firm" />
+          <div className="mb-4">
+            <PublicationHeader category="Perspectives" title="Making the financial close understandable before automating it" date="2026-04" />
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="relative aspect-[16/9] rounded-xl overflow-hidden bg-neutral-100 mb-14"
+            className="relative aspect-[16/9] rounded-xl overflow-hidden bg-neutral-100 mb-4"
           >
             <Image
               src="/images/stories/accounting.png"
@@ -36,14 +36,15 @@ export default function AccountingStory() {
               className="object-cover"
             />
           </motion.div>
+          <div className="mb-5"><PublicationByline>Mid-market financial services firm</PublicationByline></div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="prose prose-neutral prose-lg max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-[1.75rem] prose-h2:mt-16 prose-h2:mb-6 prose-p:leading-[1.75] prose-p:text-neutral-700 prose-li:text-neutral-700 prose-li:leading-relaxed prose-strong:text-neutral-900 prose-blockquote:border-l-neutral-900 prose-blockquote:not-italic prose-blockquote:font-serif prose-blockquote:text-xl prose-blockquote:text-neutral-800 prose-blockquote:leading-snug"
+            className="prose prose-neutral prose-lg max-w-none prose-headings:font-medium prose-headings:tracking-tight prose-h2:text-2xl sm:prose-h2:text-[1.75rem] prose-h2:mt-9 prose-h2:mb-3 prose-p:my-4 prose-p:leading-[1.6] prose-p:text-neutral-700 prose-li:text-neutral-700 prose-li:leading-relaxed prose-strong:text-neutral-900 prose-blockquote:border-0 prose-blockquote:pl-0 prose-blockquote:my-6 prose-blockquote:not-italic prose-blockquote:text-xl prose-blockquote:text-neutral-800 prose-blockquote:leading-snug"
           >
-            <p className="not-prose text-xl sm:text-[1.375rem] font-normal leading-relaxed text-neutral-900 border-l-2 border-neutral-900 pl-5 sm:pl-6 mb-14">
+            <p className="not-prose text-xl sm:text-[1.375rem] font-normal leading-relaxed text-neutral-900 mb-7">
               The close process depended on spreadsheets, financial systems, approvals, recurring exceptions and knowledge held by experienced employees. Before automating anything, Orgni made that whole operation understandable.
             </p>
 
