@@ -81,7 +81,7 @@ const Community: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-28 sm:pt-36 pb-28 sm:pb-36 px-4 sm:px-6">
+      <section className="editorial-page-intro pb-28 sm:pb-36 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -123,11 +123,11 @@ const Community: FC = () => {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 border-t border-neutral-100" ref={statsRef}>
+      <section className="py-28 sm:py-36" ref={statsRef}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-16">
             <span className="accent-line" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900">
               Connect <em className="text-neutral-400">with us</em>
             </h2>
           </motion.div>
@@ -169,7 +169,7 @@ const Community: FC = () => {
       <section className="py-28 sm:py-36 bg-neutral-950 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight mb-6">
               Ready to
               <br />
               <em className="text-neutral-500">contribute?</em>

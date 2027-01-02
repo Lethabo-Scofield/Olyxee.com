@@ -669,11 +669,14 @@ nextjs-portal {
 }
 
 /* Shared editorial layout and navigation */
+:root {
+  --editorial-gutter: clamp(18px, 4vw, 32px);
+}
 .editorial-shell {
   width: 100%;
   max-width: 1504px;
   margin-inline: auto;
-  padding-inline: clamp(18px, 4vw, 32px);
+  padding-inline: var(--editorial-gutter);
 }
 .editorial-header, .editorial-home {
   font-family: var(--font-sans), system-ui, sans-serif;
@@ -988,4 +991,27 @@ nextjs-portal {
   }
   .editorial-home .editorial-featured__secondary > article,
   .editorial-home #stories .editorial-grid > article { scroll-snap-align: start; }
+}
+
+/* Shared typography and spacing for the public site. */
+.editorial-site {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+.editorial-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.editorial-page-intro {
+  padding-inline: var(--editorial-gutter);
+  padding-top: clamp(104px, 10vw, 152px);
+}
+.editorial-page-intro h1:not(.sr-only),
+.editorial-page-intro .editorial-display:first-child {
+  font-size: clamp(32px, 5.4vw, 72px);
+  line-height: 1.08;
+}
+.editorial-site :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }

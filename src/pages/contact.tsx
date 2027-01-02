@@ -157,9 +157,9 @@ const Contact: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-32 sm:pt-44 pb-12 sm:pb-16 px-4 sm:px-6">
+      <section className="editorial-page-intro pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-neutral-900 tracking-tight leading-[1.05] max-w-4xl break-words">
+          <h1 className="editorial-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-neutral-900 tracking-tight leading-[1.05] max-w-4xl break-words">
             Contact us
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-neutral-500 font-normal leading-relaxed max-w-2xl">

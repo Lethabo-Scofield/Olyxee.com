@@ -140,7 +140,7 @@ const EdgeAI: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-40 sm:pt-48 pb-20 sm:pb-28">
+      <section className="editorial-page-intro pb-20 sm:pb-28">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -229,7 +229,7 @@ const EdgeAI: FC = () => {
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             className="text-center mb-20 sm:mb-28"
           >
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-5">
+            <h2 className="editorial-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-5">
               How this research connects to <em className="text-neutral-400">Olyxee</em>
             </h2>
             <p className="text-lg text-neutral-400 font-normal max-w-xl mx-auto">
@@ -299,7 +299,7 @@ const EdgeAI: FC = () => {
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             className="text-center mb-20 sm:mb-28"
           >
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-900 tracking-tight mb-5">
+            <h2 className="editorial-display text-4xl sm:text-5xl lg:text-6xl text-neutral-900 tracking-tight mb-5">
               Edge systems <em className="text-neutral-400">research</em>
             </h2>
             <p className="text-lg text-neutral-500 font-normal max-w-xl mx-auto">
@@ -339,7 +339,7 @@ const EdgeAI: FC = () => {
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             className="text-center mb-20 sm:mb-28"
           >
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-5">
+            <h2 className="editorial-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-5">
               Hardware <em className="text-neutral-400">examples</em>
             </h2>
             <p className="text-neutral-400 text-lg font-normal max-w-2xl mx-auto">
@@ -382,7 +382,7 @@ const EdgeAI: FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-900 tracking-tight mb-8">
+              <h2 className="editorial-display text-4xl sm:text-5xl lg:text-6xl text-neutral-900 tracking-tight mb-8">
                 Explore intelligence
                 <br />
                 <em className="text-neutral-400">in real systems</em>

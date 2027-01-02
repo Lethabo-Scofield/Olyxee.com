@@ -197,8 +197,7 @@ const Enterprise: FC = () => {
       <Header />
 
       {/* === HERO === */}
-      <section className="relative pt-40 sm:pt-48 pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden flex flex-col items-center text-center bg-[#f7f7f5]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#e5e5e5]/40 blur-[120px] rounded-full pointer-events-none" />
+      <section className="editorial-page-intro relative pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden flex flex-col items-center text-center bg-[#f7f7f5]">
 
         <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
           <motion.div
@@ -223,7 +222,7 @@ const Enterprise: FC = () => {
           >
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-[#111] text-white rounded-full font-medium hover:bg-black transition-colors text-[15px] tracking-wide w-full sm:w-auto"
+              className="editorial-button w-full sm:w-auto"
             >
               See what fits your business
             </Link>
@@ -265,7 +264,7 @@ const Enterprise: FC = () => {
       </section>
 
       {/* === TRUST LOGOS === */}
-      <section className="py-12 border-y border-black/5 bg-[#f1f1ee]">
+      <section className="py-12 bg-[#f1f1ee]">
         <div className="max-w-6xl mx-auto px-4 flex flex-wrap justify-center items-center gap-8 sm:gap-20 opacity-80 grayscale mix-blend-multiply">
           {LOGOS.map((logo) => (
             <Image
@@ -478,14 +477,14 @@ const Enterprise: FC = () => {
       </section>
 
       {/* === FINAL CTA === */}
-      <section className="py-24 sm:py-36 px-4 sm:px-6 text-center max-w-4xl mx-auto border-t border-black/5">
+      <section className="py-24 sm:py-36 px-4 sm:px-6 text-center max-w-4xl mx-auto">
         <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-[#4a5568]">
           Tell us where information gets stuck. We’ll help you explore whether Orgni or Freightics is a fit.
         </p>
         <div className="flex flex-col sm:flex-row gap-6 items-center justify-center">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-[#111] text-white rounded-full font-medium hover:bg-black transition-colors text-[15px] tracking-wide w-full sm:w-auto"
+            className="editorial-button w-full sm:w-auto"
           >
             Talk with our team
           </Link>
@@ -498,7 +497,7 @@ const Enterprise: FC = () => {
 
       {/* === BLACKROID CFO MESSAGE === */}
       {BLACKROID_MESSAGE && (
-        <section className="py-20 sm:py-28 px-4 sm:px-6 bg-white border-t border-black/5">
+        <section className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
           <div className="max-w-5xl mx-auto grid items-center gap-10 md:grid-cols-[220px_1fr] md:gap-14">
             <div className="mx-auto w-44 md:w-full">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-black/10">

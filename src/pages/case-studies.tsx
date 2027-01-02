@@ -56,7 +56,7 @@ const CaseStudies: FC = () => {
             <motion.div key={s.href} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: idx * 0.08 }}>
               <Link href={s.href} className="group block h-full p-7 sm:p-10 rounded-3xl border border-neutral-200 hover:border-neutral-300 transition-all bg-white hover:bg-neutral-50">
                 <span className="text-xs uppercase tracking-widest text-neutral-400 font-medium">{s.tag}</span>
-                <h3 className="font-serif text-2xl mt-4 mb-3 text-neutral-900">{s.title}</h3>
+                <h3 className="editorial-display text-2xl mt-4 mb-3 text-neutral-900">{s.title}</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed font-normal mb-8">{s.summary}</p>
                 <div className="w-10 h-10 rounded-full bg-neutral-100 group-hover:bg-neutral-900 flex items-center justify-center transition-colors">
                   <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-white transition-colors" />

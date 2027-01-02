@@ -22,7 +22,7 @@ const Technology: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6">
+      <section className="editorial-page-intro pb-20 sm:pb-28 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ const Technology: FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-20">
             <span className="block w-12 h-0.5 bg-white/30 mb-6" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-4">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight mb-4">
               Organizational Intelligence <em className="text-neutral-500">Research</em>
             </h2>
             <p className="text-neutral-400 text-lg max-w-3xl font-normal leading-relaxed">
@@ -97,11 +97,11 @@ const Technology: FC = () => {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 border-t border-neutral-100">
+      <section className="py-28 sm:py-36">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-16">
             <span className="accent-line" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900">
               Research <em className="text-neutral-400">directions</em>
             </h2>
           </motion.div>
@@ -133,11 +133,11 @@ const Technology: FC = () => {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 bg-neutral-50 border-y border-neutral-100">
+      <section className="py-28 sm:py-36 bg-neutral-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-12">
             <span className="accent-line" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900">
               Hardware in our <em className="text-neutral-400">technology landscape</em>
             </h2>
           </motion.div>
@@ -163,7 +163,7 @@ const Technology: FC = () => {
       <section className="py-28 sm:py-36">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900 mb-6">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900 mb-6">
               Get started <em className="text-neutral-400">with Orgni</em>
             </h2>
             <Link href="/developers" className="inline-flex items-center gap-2 px-8 py-3.5 bg-neutral-900 text-white rounded-full font-medium hover:bg-black transition-all text-sm tracking-wide">

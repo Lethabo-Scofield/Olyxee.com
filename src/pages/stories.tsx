@@ -95,7 +95,7 @@ const Stories: FC = () => {
                   <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.18em] mb-2">
                     {story.tag}
                   </p>
-                  <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 tracking-tight leading-snug group-hover:text-neutral-600 transition-colors">
+                  <h3 className="editorial-display text-xl sm:text-2xl text-neutral-900 tracking-tight leading-snug group-hover:text-neutral-600 transition-colors">
                     {story.headline}
                   </h3>
                 </Link>

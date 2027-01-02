@@ -73,7 +73,7 @@ const About: FC = () => {
 
       <main>
         {/* === HERO === */}
-        <section className="relative pt-36 sm:pt-44 lg:pt-48 pb-16 sm:pb-20 px-4 sm:px-6 bg-white">
+        <section className="editorial-page-intro relative pb-16 sm:pb-20 px-4 sm:px-6 bg-white">
           <div className="relative max-w-6xl mx-auto">
             {/* Hero card: uploaded Self-Driving Company banner */}
             <motion.div
@@ -97,7 +97,7 @@ const About: FC = () => {
         </section>
 
         {/* === OUR VISION / OUR STORY === */}
-        <section id="mission" className="relative bg-white overflow-clip border-t border-neutral-200/70 scroll-mt-24">
+        <section id="mission" className="relative bg-white overflow-clip scroll-mt-24">
           <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-24 sm:py-36">
             {/* Toggle */}
             <div className="flex justify-center mb-16 sm:mb-24">
@@ -167,7 +167,7 @@ const About: FC = () => {
         </section>
 
         {/* === PRINCIPLES === */}
-        <section className="py-20 sm:py-32 bg-white border-t border-neutral-200/70">
+        <section className="py-20 sm:py-32 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <motion.div
               initial="hidden"
@@ -177,7 +177,7 @@ const About: FC = () => {
               variants={fadeUp}
               className="max-w-3xl mb-12 sm:mb-16"
             >
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-neutral-900 tracking-tight leading-[1.08]">
+              <h2 className="editorial-display text-3xl sm:text-4xl lg:text-5xl text-neutral-900 tracking-tight leading-[1.08]">
                 One research mission.{" "}
                 <span className="text-neutral-500">Useful technology today.</span>
               </h2>
@@ -228,7 +228,7 @@ const About: FC = () => {
                       />
                     </span>
                     <div>
-                      <h3 className="font-serif text-xl sm:text-[1.5rem] text-neutral-900 leading-[1.2] tracking-tight mb-2.5">
+                      <h3 className="editorial-display text-xl sm:text-[1.5rem] text-neutral-900 leading-[1.2] tracking-tight mb-2.5">
                         {item.title}
                       </h3>
                       <p className="text-[15px] text-neutral-700 leading-relaxed max-w-[48ch]">
@@ -243,7 +243,7 @@ const About: FC = () => {
         </section>
 
         {/* === FROM THE FOUNDER === */}
-        <section id="founder" className="relative scroll-mt-24 py-24 sm:py-36 bg-neutral-50/60 border-t border-neutral-200/70">
+        <section id="founder" className="relative scroll-mt-24 py-24 sm:py-36 bg-neutral-50/60">
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
 
             <motion.div
@@ -309,7 +309,7 @@ const About: FC = () => {
         </section>
 
         {/* === JOIN US === */}
-        <section className="py-20 sm:py-28 bg-white border-t border-neutral-200/70">
+        <section className="py-20 sm:py-28 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <motion.div
               initial="hidden"
@@ -319,7 +319,7 @@ const About: FC = () => {
               variants={fadeUp}
               className="relative rounded-3xl bg-neutral-100 ring-1 ring-neutral-200 px-6 py-16 sm:px-12 sm:py-24 lg:py-28 text-center overflow-hidden"
             >
-              <h3 className="font-serif text-3xl sm:text-5xl tracking-tight mb-5 text-neutral-900 leading-[1.08]">
+              <h3 className="editorial-display text-3xl sm:text-5xl tracking-tight mb-5 text-neutral-900 leading-[1.08]">
                 Help shape the future of <span className="text-neutral-500">intelligent computing.</span>
               </h3>
               <p className="text-base sm:text-lg text-neutral-600 font-normal mb-10 max-w-xl mx-auto leading-relaxed">

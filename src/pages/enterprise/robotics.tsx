@@ -126,7 +126,7 @@ const HighlightsSlider: FC = () => {
                     <p className="text-[10px] sm:text-xs font-semibold text-white/70 uppercase tracking-[0.18em] sm:tracking-[0.2em] mb-3 sm:mb-5">
                       {h.meta}
                     </p>
-                    <h3 className="font-serif text-[1.65rem] sm:text-4xl lg:text-[3rem] leading-[1.08] sm:leading-[1.05] tracking-tight">
+                    <h3 className="editorial-display text-[1.65rem] sm:text-4xl lg:text-[3rem] leading-[1.08] sm:leading-[1.05] tracking-tight">
                       {h.title}
                     </h3>
                     <p className="mt-3 sm:mt-5 text-white/80 text-[13px] sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl line-clamp-4 sm:line-clamp-none">
@@ -366,7 +366,7 @@ const Robotics: FC = () => {
           <p className="text-[11px] sm:text-xs font-semibold text-neutral-400 uppercase tracking-[0.18em] sm:tracking-[0.2em] mb-3 sm:mb-4">
             Researching intelligent computing
           </p>
-          <h2 className="font-serif text-[1.75rem] sm:text-5xl lg:text-[4.25rem] leading-[1.1] sm:leading-[1.05] tracking-tight text-neutral-900">
+          <h2 className="editorial-display text-[1.75rem] sm:text-5xl lg:text-[4.25rem] leading-[1.1] sm:leading-[1.05] tracking-tight text-neutral-900">
             Olyxee explores how <em className="not-italic text-blue-500">organizations might become intelligent systems</em> through <span className="text-neutral-500">coordination among people, software, AI agents and machines</span>, building toward <em className="not-italic text-orange-400">organizations that learn, adapt and evolve</em>.
           </h2>
         </motion.div>
@@ -389,7 +389,7 @@ const Robotics: FC = () => {
               <p className="text-[11px] sm:text-xs font-semibold text-neutral-500 uppercase tracking-[0.18em] sm:tracking-[0.2em] mb-3 sm:mb-4">
                 Olyxee Research Collaborations
               </p>
-              <h2 className="font-serif text-[1.75rem] sm:text-5xl lg:text-[3.5rem] tracking-tight text-neutral-900 leading-[1.1] sm:leading-[1.05]">
+              <h2 className="editorial-display text-[1.75rem] sm:text-5xl lg:text-[3.5rem] tracking-tight text-neutral-900 leading-[1.1] sm:leading-[1.05]">
                 Exploring intelligence in real-world environments.
               </h2>
               <p className="mt-4 sm:mt-6 text-neutral-600 text-sm sm:text-lg font-normal leading-relaxed">
@@ -452,7 +452,7 @@ const Robotics: FC = () => {
             <p className="text-[11px] sm:text-xs font-semibold text-neutral-400 uppercase tracking-[0.18em] sm:tracking-[0.2em] mb-3 sm:mb-4">
               04 · Ecosystem
             </p>
-            <h3 className="font-serif text-[1.75rem] sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 leading-[1.1]">
+            <h3 className="editorial-display text-[1.75rem] sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 leading-[1.1]">
               Researching complex organizational environments.
             </h3>
             <p className="mt-4 sm:mt-5 text-neutral-600 text-sm sm:text-lg font-normal leading-relaxed">
@@ -485,7 +485,7 @@ const Robotics: FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="relative rounded-2xl sm:rounded-3xl bg-neutral-50 border border-neutral-200/70 px-5 sm:px-12 lg:px-20 py-10 sm:py-20 lg:py-24 overflow-hidden">
             <div className="relative text-center max-w-2xl mx-auto">
-              <h2 className="font-serif text-[1.85rem] sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-4 sm:mb-5 leading-[1.1] sm:leading-[1.05]">
+              <h2 className="editorial-display text-[1.85rem] sm:text-5xl lg:text-6xl tracking-tight text-neutral-900 mb-4 sm:mb-5 leading-[1.1] sm:leading-[1.05]">
                 Exploring organizational systems in the real world?
               </h2>
               <p className="text-neutral-600 text-sm sm:text-lg font-normal leading-relaxed mb-7 sm:mb-9 max-w-lg mx-auto">

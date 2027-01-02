@@ -113,7 +113,7 @@ const Lab: FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-20">
             <span className="block w-12 h-0.5 bg-white/30 mb-6" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight">
               Research
               <br />
               <em className="text-neutral-500">areas</em>
@@ -143,7 +143,7 @@ const Lab: FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-16">
             <span className="accent-line" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900">
               Earlier <em className="text-neutral-400">work</em>
             </h2>
           </motion.div>
@@ -180,7 +180,7 @@ const Lab: FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp} className="mb-16">
             <span className="accent-line" />
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-neutral-900">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight text-neutral-900">
               Our <em className="text-neutral-400">approach</em>
             </h2>
           </motion.div>
@@ -202,7 +202,7 @@ const Lab: FC = () => {
       <section className="py-28 sm:py-36 bg-neutral-950 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-6">
+            <h2 className="editorial-display text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-6">
               Join us at
               <br />
               <em className="text-neutral-500">the frontier</em>

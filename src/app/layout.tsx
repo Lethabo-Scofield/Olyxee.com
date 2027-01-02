@@ -201,7 +201,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geist.variable} ${inter.variable} ${caveat.variable} antialiased overflow-x-hidden`}>
+      <body className={`${geist.variable} ${inter.variable} ${caveat.variable} editorial-site antialiased overflow-x-hidden`}>
         <ErrorReporter />
         <PageTransitionLoader />
         <Script

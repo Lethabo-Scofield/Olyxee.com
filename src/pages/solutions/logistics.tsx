@@ -157,7 +157,7 @@ const Logistics: FC = () => {
             <p className="font-mono text-[11px] tracking-[0.3em] text-neutral-400 mb-4">
               CH. 01
             </p>
-            <h2 className="font-serif text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
+            <h2 className="editorial-display text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
               Create.
             </h2>
             <p className="text-base text-neutral-500 font-normal leading-relaxed max-w-sm">
@@ -212,7 +212,7 @@ const Logistics: FC = () => {
             <p className="font-mono text-[11px] tracking-[0.3em] text-white/40 mb-4">
               CH. 02
             </p>
-            <h2 className="font-serif text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
+            <h2 className="editorial-display text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
               Track.
             </h2>
             <p className="text-base text-white/60 font-normal leading-relaxed max-w-sm">
@@ -236,7 +236,7 @@ const Logistics: FC = () => {
               <p className="font-mono text-[11px] tracking-[0.3em] text-neutral-400 mb-4">
                 CH. 03
               </p>
-              <h2 className="font-serif text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
+              <h2 className="editorial-display text-5xl sm:text-7xl tracking-tight leading-[0.95] mb-6">
                 Notify.
               </h2>
               <p className="text-base text-neutral-500 font-normal leading-relaxed max-w-sm">

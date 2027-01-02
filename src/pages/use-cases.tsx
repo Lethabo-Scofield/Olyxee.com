@@ -31,8 +31,7 @@ const UseCases: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-32 sm:pt-44 pb-28 sm:pb-36 px-4 sm:px-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neutral-100 rounded-full blur-[120px] opacity-50 -translate-y-1/3 translate-x-1/4" />
+      <section className="editorial-page-intro pb-28 sm:pb-36 px-4 sm:px-6 relative overflow-hidden">
         <div className="max-w-5xl mx-auto relative">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="flex items-center gap-2 mb-8">
             <span className="accent-dot" />
@@ -49,7 +48,7 @@ const UseCases: FC = () => {
         </div>
       </section>
 
-      <section className="py-28 sm:py-36 border-t border-neutral-100">
+      <section className="py-28 sm:py-36">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
           {cases.map((useCase, idx) => {
             const Icon = useCase.icon;
@@ -79,7 +78,7 @@ const UseCases: FC = () => {
       <section className="py-28 sm:py-36 bg-neutral-950 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
+            <h2 className="editorial-display text-4xl sm:text-5xl tracking-tight mb-6">
               Have a different
               <br />
               <em className="text-neutral-500">use case?</em>

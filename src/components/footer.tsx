@@ -7,7 +7,11 @@ import NewsletterSignup from "./newsletter-signup";
 import { navigation } from "@/lib/site-navigation";
 
 const columns = [
-  ...navigation,
+  ...navigation.filter(({ links }) => links.length > 0),
+  { label: "Products", links: [
+    { title: "Freightics", href: "https://freightics.olyxee.com/" },
+    { title: "Orgni", href: "https://orgni.olyxee.com/" },
+  ] },
   { label: "Resources and policies", links: [
     { title: "Support", href: "/support" },
     { title: "Privacy policy", href: "/privacy" },

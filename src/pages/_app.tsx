@@ -28,7 +28,7 @@ export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
 
   return (
-    <div className={`${geist.variable} ${inter.variable} ${caveat.variable}`}>
+    <div className={`editorial-site ${geist.variable} ${inter.variable} ${caveat.variable}`}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />

@@ -170,7 +170,7 @@ const Blog: FC = () => {
       <div className="grain" />
       <Header />
 
-      <section className="pt-40 sm:pt-48 pb-20 sm:pb-28">
+      <section className="editorial-page-intro pb-20 sm:pb-28">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -227,7 +227,7 @@ const Blog: FC = () => {
                     <span className="w-1 h-1 rounded-full bg-white/40" />
                     <span>{featuredPost.category}</span>
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-[1.15]">
+                  <h2 className="editorial-display text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-[1.15]">
                     {featuredPost.title}
                   </h2>
                 </div>
@@ -336,7 +336,7 @@ const Blog: FC = () => {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28 border-t border-neutral-100">
+      <section className="py-20 sm:py-28">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

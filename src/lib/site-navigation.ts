@@ -7,14 +7,7 @@ export const navigation: NavigationGroup[] = [
     { title: "Research directions", href: "/technology" },
     { title: "Blog", href: "/blog" },
   ] },
-  { label: "Products", href: "/#orgni", links: [
-    { title: "Products overview", href: "/#orgni" },
-    { title: "Orgni", href: "https://orgni.olyxee.com/" },
-    { title: "Freightics", href: "https://freightics.olyxee.com/" },
-    { title: "FinIR", href: "/research/finir" },
-    { title: "Pricing", href: "/pricing" },
-    { title: "Workspace sign in", href: "/platform/login" },
-  ] },
+  { label: "About", href: "/about", links: [] },
   { label: "Business", href: "/enterprise", links: [
     { title: "Business overview", href: "/enterprise" },
     { title: "Logistics", href: "/solutions/logistics" },
@@ -38,6 +31,12 @@ export const navigation: NavigationGroup[] = [
 
 export const searchablePages = [
   ...navigation.flatMap(({ links }) => links),
+  { title: "Products overview", href: "/#orgni" },
+  { title: "Orgni", href: "https://orgni.olyxee.com/" },
+  { title: "Freightics", href: "https://freightics.olyxee.com/" },
+  { title: "FinIR", href: "/research/finir" },
+  { title: "Pricing", href: "/pricing" },
+  { title: "Workspace sign in", href: "/platform/login" },
   { title: "Olyxee and Blackroid unite research and enterprise expertise", href: "/research/news/olyxee-and-blackroid-advance-intelligent-computing" },
   { title: "Olyxee wins Best AI Research and Innovation", href: "/research/news/olyxee-wins-best-ai-research-and-innovation-2026" },
   { title: "Olyxee joins the Claude Partner Network", href: "/research/news/olyxee-joins-claude-partner-network" },

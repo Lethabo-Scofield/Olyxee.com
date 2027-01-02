@@ -423,7 +423,7 @@ const Pricing: FC = () => {
       </CurrencyContext.Provider>
 
       {/* === TOGETHER CTA === */}
-      <section className="py-24 sm:py-32 px-4 sm:px-6 text-center max-w-4xl mx-auto border-t border-black/5">
+      <section className="py-24 sm:py-32 px-4 sm:px-6 text-center max-w-4xl mx-auto">
         <div className="flex items-center justify-center gap-4 mb-8">
           <Image src="/Logo/orgni-mark.png" alt="Orgni" width={40} height={40} className="w-10 h-10 object-contain" />
           <span className="text-[1.5rem] text-[#4a5568]">+</span>
