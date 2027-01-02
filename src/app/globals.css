@@ -1016,3 +1016,32 @@ nextjs-portal {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.editorial-about .editorial-page-intro { padding-inline: 0; }
+.editorial-about__image {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+}
+.editorial-about__statement {
+  max-width: 800px;
+  font-size: clamp(24px, 3.2vw, 44px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.editorial-about__statement > span {
+  color: #1762d2;
+  font-family: var(--font-handwritten), "Caveat", cursive;
+  font-size: 1.18em;
+  font-weight: 700;
+}
+.editorial-about__grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .editorial-about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

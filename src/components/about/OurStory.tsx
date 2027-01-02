@@ -82,12 +82,12 @@ function emphasis(text: string) {
 
 export default function OurStory() {
   return (
-    <article className="max-w-[40rem] mx-auto text-[1.0625rem] sm:text-[1.1875rem] text-neutral-700 leading-[1.8] antialiased">
+    <article className="max-w-[760px] text-[17px] text-neutral-700 leading-[1.65] antialiased">
       {STORY.split("\n\n").map((block, index) => {
         if (block.startsWith("# ")) {
           return (
             <Fragment key={index}>
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] text-neutral-900 tracking-tight leading-[1.08] mb-6 text-balance">{block.slice(2)}</h2>
+              <h2 className="editorial-display text-3xl sm:text-4xl text-neutral-900 leading-tight mb-4 text-balance">{block.slice(2)}</h2>
               <AudioPlayer
                 src="/audio/olyxee-blueprint-for-organizational-intelligence.m4a"
                 title="Listen to the Olyxee story"
@@ -97,13 +97,13 @@ export default function OurStory() {
         }
         if (block.startsWith("## ")) {
           return (
-            <h3 key={index} className="font-serif text-2xl sm:text-[2rem] text-neutral-900 tracking-tight leading-[1.2] mt-20 sm:mt-24 mb-7 pt-8 border-t border-neutral-200 text-balance">
+            <h3 key={index} className="editorial-display text-2xl sm:text-[28px] text-neutral-900 leading-tight mt-9 mb-3 text-balance">
               {block.slice(3)}
             </h3>
           );
         }
         if (block.startsWith("### ")) {
-          return <h4 key={index} className="font-serif text-xl sm:text-2xl text-neutral-900 tracking-tight leading-snug mt-12 mb-4">{block.slice(4)}</h4>;
+          return <h4 key={index} className="editorial-display text-xl sm:text-2xl text-neutral-900 tracking-tight leading-snug mt-12 mb-4">{block.slice(4)}</h4>;
         }
         const img = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
         if (img) {
@@ -114,22 +114,22 @@ export default function OurStory() {
           );
         }
         if (/^https?:\/\/\S+$/.test(block)) {
-          return <p key={index} className="mb-6"><a href={block} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900">{block.replace(/^https?:\/\/(www\.)?/, "")}</a></p>;
+          return <p key={index} className="mb-4"><a href={block} target="_blank" rel="noopener noreferrer" className="break-all font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900">{block.replace(/^https?:\/\/(www\.)?/, "")}</a></p>;
         }
         if (block === "---") return <hr key={index} className="border-neutral-200 mt-16 mb-10" />;
         if (/^\*[^*]+\*$/.test(block)) {
-          return <p key={index} className="mb-10 text-xl sm:text-[1.375rem] leading-relaxed text-neutral-500 font-serif italic">{block.slice(1, -1)}</p>;
+          return <p key={index} className="mb-10 text-xl sm:text-[1.375rem] leading-relaxed text-neutral-500 ">{block.slice(1, -1)}</p>;
         }
         if (/^\*\*[^*]+\*\*$/.test(block)) {
           return (
-            <blockquote key={index} className="my-10 border-l-2 border-neutral-900 pl-6 font-serif text-2xl sm:text-[1.75rem] leading-snug text-neutral-900">
+            <blockquote key={index} className="my-6 editorial-display text-xl sm:text-2xl leading-snug text-neutral-900">
               {block.slice(2, -2)}
             </blockquote>
           );
         }
         if (/^".+"$/.test(block)) {
           return (
-            <blockquote key={index} className="my-10 border-l-2 border-neutral-900 pl-6 font-serif text-2xl sm:text-[1.75rem] leading-snug text-neutral-900">
+            <blockquote key={index} className="my-6 editorial-display text-xl sm:text-2xl leading-snug text-neutral-900">
               &ldquo;{block.slice(1, -1)}&rdquo;
             </blockquote>
           );
@@ -137,7 +137,7 @@ export default function OurStory() {
         if (block.includes("\n")) {
           return <p key={index} className="mb-6 -mt-4">{block.split("\n").map((line, i) => <Fragment key={i}>{i > 0 && <br />}{emphasis(line)}</Fragment>)}</p>;
         }
-        return <p key={index} className="mb-6">{emphasis(block)}</p>;
+        return <p key={index} className="mb-4">{emphasis(block)}</p>;
       })}
     </article>
   );
