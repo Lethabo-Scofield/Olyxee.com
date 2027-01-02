@@ -195,9 +195,10 @@ const Enterprise: FC = () => {
         }}
       />
       <Header />
+      <main id="main-content" className="editorial-home editorial-enterprise">
 
       {/* === HERO === */}
-      <section className="editorial-page-intro relative pb-12 sm:pb-16 px-4 sm:px-6 overflow-hidden flex flex-col items-center text-center bg-[#f7f7f5]">
+      <section className="editorial-page-intro overflow-hidden pb-8 text-center sm:pb-12">
 
         <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
           <motion.div
@@ -205,8 +206,8 @@ const Enterprise: FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="flex flex-col items-center justify-center text-[2rem] min-[420px]:text-[2.5rem] sm:text-[4rem] lg:text-[5.5rem] font-medium tracking-tighter leading-[1.05]">
-              <span className="inline-block px-4 py-2 sm:px-8 sm:py-3 mb-4 rounded-[1.25rem] sm:rounded-[2rem] border-[3px] border-[#e5e5e5] text-[#111111] bg-[#f5f5f5] lg:whitespace-nowrap">
+            <h1 className="editorial-display flex flex-col items-center text-balance">
+              <span className="mb-1.5 block text-neutral-600">
                 Less admin.
               </span>
               <span className="text-[#111]">
@@ -218,7 +219,7 @@ const Enterprise: FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 flex flex-col sm:flex-row gap-6 items-center justify-center"
+            className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9"
           >
             <Link
               href="/contact"
@@ -228,14 +229,14 @@ const Enterprise: FC = () => {
             </Link>
             <TalkToEnterprise
               label="Contact sales"
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-[#111] font-medium hover:text-[#111111] transition-colors text-[15px] w-full sm:w-auto"
+              className="editorial-button editorial-button--quiet w-full sm:w-auto"
             />
           </motion.div>
         </div>
       </section>
 
       {/* === FANNED CARDS === */}
-      <section className="relative w-full overflow-hidden pb-16 sm:pb-32 pt-12 sm:pt-20 bg-[#f7f7f5]">
+      <section className="relative w-full overflow-hidden pb-12 pt-8 sm:pb-20 sm:pt-12">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -245,7 +246,7 @@ const Enterprise: FC = () => {
           {SCREENS.map((screen, i) => (
             <div
               key={i}
-              className="relative shrink-0 w-[45%] sm:w-[28%] lg:w-[24%] aspect-[16/11] rounded-xl sm:rounded-2xl bg-white shadow-[0_15px_35px_rgba(0,0,0,0.1)] ring-[4px] sm:ring-[8px] ring-white overflow-hidden group"
+              className="relative shrink-0 w-[45%] sm:w-[28%] lg:w-[24%] aspect-[16/11] rounded-md bg-white shadow-sm ring-2 ring-white overflow-hidden group"
               style={{
                 transform: `rotate(${screen.rotate}deg) translateY(${screen.y}px)`,
                 zIndex: screen.z,
@@ -263,28 +264,29 @@ const Enterprise: FC = () => {
         </motion.div>
       </section>
 
-      {/* === TRUST LOGOS === */}
-      <section className="py-12 bg-[#f1f1ee]">
-        <div className="max-w-6xl mx-auto px-4 flex flex-wrap justify-center items-center gap-8 sm:gap-20 opacity-80 grayscale mix-blend-multiply">
-          {LOGOS.map((logo) => (
-            <Image
-              key={logo.alt}
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.w}
-              height={logo.h}
-              className="h-10 sm:h-14 w-auto max-w-[200px] object-contain"
-            />
+      <section className="editorial-shell py-6 sm:py-8" aria-label="Organisation logos">
+        <ul className="mx-auto flex max-w-6xl list-none flex-wrap items-center justify-center gap-y-4 rounded-sm bg-neutral-50 px-2 py-5 sm:px-5 sm:py-7">
+          {LOGOS.map(({ src, alt, w, h }) => (
+            <li key={src} className="flex h-12 basis-1/3 items-center justify-center px-2 sm:h-14 sm:basis-1/5 sm:px-4">
+              <Image
+                src={src}
+                alt={alt}
+                width={w}
+                height={h}
+                sizes="(min-width: 640px) 150px, 110px"
+                className="h-auto max-h-7 w-auto max-w-full object-contain sm:max-h-9"
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <OrgniVideoSection />
 
       {/* === TEAMS GRID === */}
-      <section className="py-24 sm:py-36 px-4 sm:px-6 bg-[#f7f7f5]">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-[2.5rem] sm:text-[3.5rem] font-medium tracking-tighter text-[#111] mb-16 text-center leading-[1.1]">
+      <section className="editorial-section editorial-shell">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="editorial-enterprise__heading mb-7 max-w-3xl sm:mb-10">
             Practical tools for the work that keeps business moving.
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -295,16 +297,16 @@ const Enterprise: FC = () => {
             ].map((team) => (
               <div
                 key={team.title}
-                className="bg-[#efefec] rounded-[1.5rem] p-8 transition-transform hover:-translate-y-1 motion-reduce:transition-none"
+                className="flex flex-col items-start py-2"
               >
-                <span className="mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-neutral-200">
+                <span className="mb-4 flex size-10 items-center justify-center rounded-sm bg-neutral-100">
                   <team.icon className="w-5 h-5 text-[#111]" strokeWidth={1.5} aria-hidden />
                 </span>
-                <h3 className="text-[1.25rem] font-medium text-[#111] mb-3">{team.title}</h3>
-                <p className="text-[1rem] text-[#4a5568] leading-relaxed mb-8">{team.desc}</p>
+                <h3 className="editorial-display mb-2 text-xl">{team.title}</h3>
+                <p className="mb-3 max-w-[44ch] leading-relaxed text-neutral-600">{team.desc}</p>
                 <TalkToEnterprise
                   label="Consult"
-                  className="group inline-flex items-center gap-1.5 text-[#111111] font-medium hover:underline underline-offset-4 text-[15px]"
+                  className="editorial-text-link mt-auto"
                 />
               </div>
             ))}
@@ -313,13 +315,13 @@ const Enterprise: FC = () => {
       </section>
 
       {/* === COMPLETE PLATFORM === */}
-      <section className="py-24 sm:py-36 px-4 sm:px-6 max-w-6xl mx-auto text-center overflow-hidden">
-        <h2 className="text-[2.5rem] sm:text-[4rem] font-medium tracking-tighter text-[#111] mb-6 leading-[1.1]">
+      <section className="editorial-section editorial-shell text-center">
+        <h2 className="editorial-enterprise__heading mx-auto mb-3 max-w-3xl">
           Start with the work taking too much of your time.
         </h2>
         <Link
           href="/pricing"
-          className="inline-flex items-center text-blue-600 font-medium underline decoration-blue-600/40 hover:decoration-blue-600 underline-offset-4 hover:text-blue-700 text-[1.125rem] mb-12"
+          className="editorial-text-link mb-6"
         >
           Compare plans <ArrowRight className="ml-1.5 w-4 h-4" />
         </Link>
@@ -335,7 +337,7 @@ const Enterprise: FC = () => {
               className={`inline-flex items-center gap-2 px-4 sm:px-7 py-2 sm:py-2.5 rounded-full text-[14px] sm:text-[15px] font-medium transition-colors ${
                 activeTab === tab.id
                   ? "bg-[#111] text-white"
-                  : "bg-white text-[#4a5568] ring-1 ring-black/10 hover:text-[#111]"
+                  : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
               }`}
             >
               {tab.id === "orgni" ? (
@@ -361,7 +363,7 @@ const Enterprise: FC = () => {
             </button>
           ))}
         </div>
-        <p className="text-[1.05rem] text-[#4a5568] max-w-2xl mx-auto leading-relaxed mb-12">
+        <p className="mx-auto mb-7 max-w-2xl leading-relaxed text-neutral-600">
           {currentTab.desc}
         </p>
 
@@ -370,8 +372,8 @@ const Enterprise: FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className={`relative w-full max-w-5xl mx-auto rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.1)] ${
-            currentTab.image ? "" : "ring-[6px] sm:ring-[10px] ring-white bg-[#0d1117]"
+          className={`relative w-full max-w-5xl mx-auto overflow-hidden rounded-sm ${
+            currentTab.image ? "" : "bg-[#0d1117]"
           }`}
         >
           {currentTab.image ? (
@@ -477,7 +479,8 @@ const Enterprise: FC = () => {
       </section>
 
       {/* === FINAL CTA === */}
-      <section className="py-24 sm:py-36 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+      <section className="editorial-cta" aria-label="Talk with our team">
+        <div className="editorial-shell">
         <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-[#4a5568]">
           Tell us where information gets stuck. We’ll help you explore whether Orgni or Freightics is a fit.
         </p>
@@ -490,17 +493,18 @@ const Enterprise: FC = () => {
           </Link>
           <TalkToEnterprise
             label="Contact sales"
-            className="text-[#111] font-medium hover:text-[#111111] transition-colors text-[15px] w-full sm:w-auto"
+            className="editorial-button editorial-button--quiet w-full sm:w-auto"
           />
+        </div>
         </div>
       </section>
 
       {/* === BLACKROID CFO MESSAGE === */}
       {BLACKROID_MESSAGE && (
-        <section className="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+        <section className="editorial-section editorial-shell pb-12 sm:pb-20">
           <div className="max-w-5xl mx-auto grid items-center gap-10 md:grid-cols-[220px_1fr] md:gap-14">
             <div className="mx-auto w-44 md:w-full">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-black/10">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm">
                 <Image
                   src="/images/tshiamiso-moeng-crop.webp"
                   alt="Tshiamiso Moeng, Chief Financial Officer at Blackroid"
@@ -512,8 +516,8 @@ const Enterprise: FC = () => {
             </div>
             <figure>
               <Image src="/partner-logos/blackroid.png" alt="Blackroid" width={1692} height={573} className="mb-6 h-8 w-auto grayscale" />
-              <p className="mb-5 text-[11px] font-mono uppercase tracking-[0.2em] text-[#4a5568]">How Orgni helps Blackroid</p>
-              <blockquote className="font-serif text-2xl sm:text-3xl leading-snug tracking-tight text-[#111]">
+              <p className="mb-4 text-sm font-medium text-neutral-600">How Orgni helps Blackroid</p>
+              <blockquote className="editorial-display text-2xl sm:text-3xl leading-snug">
                 &ldquo;{BLACKROID_MESSAGE}&rdquo;
               </blockquote>
               <figcaption className="mt-6 text-[15px] text-[#4a5568]">
@@ -525,6 +529,7 @@ const Enterprise: FC = () => {
         </section>
       )}
 
+      </main>
       <Footer />
     </div>
   );

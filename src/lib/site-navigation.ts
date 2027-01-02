@@ -17,6 +17,7 @@ export const navigation: NavigationGroup[] = [
   { label: "Developers", links: [
     { title: "Documentation", href: "/docs" },
     { title: "API reference", href: "/docs?tab=api&page=api-reference" },
+    { title: "Pricing", href: "/pricing" },
     { title: "Datasets", href: "https://huggingface.co/Olyxee/datasets" },
     { title: "Models", href: "https://huggingface.co/Olyxee/models" },
   ] },
@@ -34,7 +35,6 @@ export const searchablePages = [
   { title: "Orgni", href: "https://orgni.olyxee.com/" },
   { title: "Freightics", href: "https://freightics.olyxee.com/" },
   { title: "FinIR", href: "/research/finir" },
-  { title: "Pricing", href: "/pricing" },
   { title: "Workspace sign in", href: "/platform/login" },
   { title: "Olyxee and Blackroid unite research and enterprise expertise", href: "/research/news/olyxee-and-blackroid-advance-intelligent-computing" },
   { title: "Olyxee wins Best AI Research and Innovation", href: "/research/news/olyxee-wins-best-ai-research-and-innovation-2026" },

@@ -7,7 +7,7 @@ import NewsletterSignup from "./newsletter-signup";
 import { navigation } from "@/lib/site-navigation";
 
 const columns = [
-  ...navigation.filter(({ links }) => links.length > 0),
+  ...navigation.filter(({ label, links }) => label !== "Business" && links.length > 0),
   { label: "Products", links: [
     { title: "Freightics", href: "https://freightics.olyxee.com/" },
     { title: "Orgni", href: "https://orgni.olyxee.com/" },
@@ -71,7 +71,7 @@ export default function Footer({ variant = "light" }: { variant?: "light" | "dar
           <NewsletterSignup dark={!isLight} />
         </div>
 
-        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-5 gap-y-8 pb-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-5 gap-y-8 pb-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
           {columns.map(({ label, links }) => (
             <div key={label} className="min-w-0">
               <h2 className={`mb-4 text-sm font-medium ${muted}`}>{label}</h2>

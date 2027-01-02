@@ -1045,3 +1045,16 @@ nextjs-portal {
 @media (min-width: 768px) {
   .editorial-about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+.editorial-enterprise .editorial-page-intro h1 {
+  font-size: clamp(38px, 6vw, 76px);
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+.editorial-enterprise__heading {
+  font-size: clamp(24px, 2.45vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.editorial-enterprise { padding-bottom: clamp(32px, 5vw, 64px); }
