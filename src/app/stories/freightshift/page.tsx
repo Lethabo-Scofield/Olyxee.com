@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { PublicationFooter, PublicationHeader } from "@/components/publication";
 
 export default function FreightShiftStory() {
   return (
@@ -16,32 +17,9 @@ export default function FreightShiftStory() {
       <main className="pt-28 sm:pt-36 pb-24 sm:pb-32">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-neutral-900 transition-colors mb-10"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to stories
-            </Link>
-
-            <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-4">
-              Logistics
-            </p>
-
-            <h1 className="font-serif text-3xl sm:text-5xl text-neutral-900 tracking-tight leading-[1.08] mb-8">
-              One operational view across a fragmented freight network.
-            </h1>
-
-            <div className="flex items-center gap-4 text-sm text-neutral-400 font-normal mb-12 pb-10 border-b border-neutral-100">
-              <span>FreightShift International Logistics</span>
-              <span className="w-1 h-1 rounded-full bg-neutral-300" />
-              <span>May 2026</span>
-            </div>
-          </motion.div>
+          <div className="mb-10">
+            <PublicationHeader category="Perspectives" title="One operational view across a fragmented freight network" date="2026-05" byline="FreightShift International Logistics" />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -51,7 +29,7 @@ export default function FreightShiftStory() {
           >
             <Image
               src="/images/stories/logistics.png"
-              alt="Warehouse worker in safety vest packaging shipments at FreightShift"
+              alt="FreightShift employee standing in front of a forklift"
               fill
               priority
               sizes="(min-width: 768px) 768px, 100vw"
@@ -183,6 +161,9 @@ export default function FreightShiftStory() {
               Start a conversation <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </motion.div>
+        </div>
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <PublicationFooter path="/stories/freightshift" title="One operational view across a fragmented freight network" related={[{ href: "/stories", title: "Olyxee stories" }]} />
         </div>
       </main>
 

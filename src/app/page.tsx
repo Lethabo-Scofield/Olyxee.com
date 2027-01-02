@@ -26,7 +26,7 @@ const featured = [
 
 const orgniFeature: EditorialItem = {
   title: "Orgni now available on Microsoft Teams",
-  href: "https://orgni.olyxee.com/",
+  href: "/docs/orgni-finance",
   image: "/images/orgni-teams-feature-banner.png",
   category: "Orgni",
 };
@@ -36,7 +36,7 @@ const researchAndNews: EditorialItem[] = [
   published("olyxee-joins-claude-partner-network", "Olyxee joins the Claude Partner Network", "/images/research/claude-partner-network/olyxee-claude-news-thumbnail.png"),
   {
     title: "Accelerate your finance team like calculators did in 19th century",
-    href: "https://orgni.olyxee.com/",
+    href: "/docs/orgni-finance",
     image: "/images/orgni-business-thumbnail.png",
     alt: "Orange Orgni mark on a light blue background",
     category: "Orgni",

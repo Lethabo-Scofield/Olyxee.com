@@ -1,12 +1,14 @@
 export const productDocuments = [
   {
     slug: "freightics-quotation-api",
-    title: "Freightics API — Quotation Infrastructure",
+    title: "Freightics API: Quotation Infrastructure",
+    thumbnail: "/images/gradient-yellow-green.webp",
     description: "How the planned Freightics API connects existing quotation forms to a Freightics workspace.",
   },
   {
     slug: "orgni-finance",
-    title: "Orgni — Intelligent Computing for Finance",
+    title: "Orgni: Intelligent Computing for Finance",
+    thumbnail: "/images/gradient-pastel.webp",
     description: "How Orgni is designed to reason, compute and verify results across financial operations.",
   },
 ] as const;
@@ -47,7 +49,7 @@ function Workflow({ steps }: { steps: string[][] }) {
 export function FreighticsQuotationApi() {
   return (
     <div className="space-y-9 text-base leading-relaxed text-neutral-700">
-      <p className="border-l-2 border-neutral-300 pl-4 text-sm text-neutral-600">
+      <p className="rounded-sm bg-neutral-50 px-4 py-3 text-sm text-neutral-600">
         This page describes the intended API in its completed state. It does not confirm that the API is already deployed.
       </p>
       <div className="space-y-4">
@@ -93,7 +95,7 @@ export function FreighticsQuotationApi() {
 export function OrgniFinance() {
   return (
     <div className="space-y-9 text-base leading-relaxed text-neutral-700">
-      <p className="border-l-2 border-neutral-300 pl-4 text-sm text-neutral-600">
+      <p className="rounded-sm bg-neutral-50 px-4 py-3 text-sm text-neutral-600">
         This page describes Orgni’s intended architecture, including autonomous knowledge formation, adaptive execution and verifiable computation.
       </p>
       <div className="space-y-4">
@@ -118,7 +120,7 @@ export function OrgniFinance() {
         <h2 id="orgni-value" className="text-xl font-medium text-neutral-950">Business value</h2>
         <p>Calculators transformed the speed of financial computation. Orgni aims to transform the speed at which financial work itself is performed.</p>
         <p>The objective is to expand finance teams’ computational and operational capabilities.</p>
-        <p className="font-medium text-neutral-950">Orgni — Intelligent computing that moves your finance team forward.</p>
+        <p className="font-medium text-neutral-950">Orgni moves your finance team forward.</p>
       </section>
     </div>
   );

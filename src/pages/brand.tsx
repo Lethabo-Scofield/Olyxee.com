@@ -143,7 +143,7 @@ const Card: FC<{ className?: string; children: React.ReactNode }> = ({ className
 const Brand: FC = () => {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F5F5F7] text-neutral-900">
+      <div className="min-h-screen bg-white text-neutral-900">
         <SEO
           title="Brand Guidelines"
           description="Olyxee brand guidelines: logos for Olyxee, Orgni, and Freightics, plus color, typography, and usage rules. Download official assets."

@@ -1,3 +1,5 @@
+import type { PublicationReference } from "../components/publication";
+
 export type ResearchCategory = "Release" | "Publication" | "News";
 
 export type ResearchLink = {
@@ -46,6 +48,9 @@ export type ResearchEntry = {
   url: string;
   description: string;
   featured?: boolean;
+  revised?: string;
+  coverAlt?: string;
+  references?: PublicationReference[];
   links?: ResearchLink[];
   coverImage?: string;
   deck?: string;
@@ -54,7 +59,7 @@ export type ResearchEntry = {
   articleSections?: ArticleSection[];
 };
 
-export const researchEntries = ([
+export const researchEntries: ResearchEntry[] = ([
   {
     category: "Release",
     source: "Olyxee",
@@ -68,6 +73,7 @@ export const researchEntries = ([
     description:
       "A finance-typed compiler and incremental execution runtime that turns structured financial intent into deterministic, auditable financial computation.",
     featured: true,
+    coverImage: "/research/finir-card-excel.webp",
     links: [
       { label: "GitHub", href: "https://github.com/Olyxee/finir", logo: "/logos/collaborators/github.svg" },
       { label: "PyPI", href: "https://pypi.org/project/finir/", logo: "/research/logos/pypi.svg" },
@@ -79,11 +85,11 @@ export const researchEntries = ([
     category: "Publication",
     source: "Research we follow",
     title: "LLMs Corrupt Your Documents When You Delegate",
-    authors: "P. Laban, T. Schnabel, J. Neville",
+    authors: "Philippe Laban, Tobias Schnabel and Jennifer Neville",
     venue: "arXiv",
     month: "Apr",
     year: "2026",
-    date: "2026-04-01",
+    date: "2026-04-17",
     url: "https://arxiv.org/abs/2604.15597",
     description:
       "A paper we are following as we think about dependable document-handling workflows and the boundaries of delegated AI work.",
@@ -113,10 +119,11 @@ export const researchEntries = ([
     date: "2026-09-14",
     url: "/research/news/olyxee-joins-claude-partner-network",
     description:
-      "Olyxee joins Anthropic’s Claude Partner Network, supporting its research into Organizational Intelligence and its work on Orgni and Freightics.",
+      "Olyxee joins Anthropic’s Claude Partner Network, supporting its research into organisational intelligence and its work on Orgni and Freightics.",
     coverImage: "/images/research/claude-partner-network/olyxee-claude-partner-network.png",
     deck:
-      "What the network means for our research direction and for the organizations we work with.",
+      "What the network means for our research direction and for the organisations we work with.",
+    references: [{ title: "Claude Partner Network programme announcement", href: "https://www.anthropic.com/news/claude-partner-network", publisher: "Anthropic", year: "2026" }],
     articleSections: [
       {
         paragraphs: [
@@ -129,21 +136,20 @@ export const researchEntries = ([
               },
             ],
           },
-          "The announcement matters to us because it supports work already underway. Olyxee is researching Organizational Intelligence: how systems might understand organizational activity, coordinate people and machines, and adapt over time.",
+          "The announcement matters to us because it supports work already underway. Olyxee is researching organisational intelligence: how systems might understand organisational activity, coordinate people and machines, and adapt over time.",
           "Through the network, we gain access to Anthropic’s partner ecosystem, technical enablement, training and certification pathways, and a structured path for building and registering Claude-powered customer deployments.",
-          "The value is practical. It strengthens our engineering capability and gives us a clearer route for taking these systems into real organisations.",
         ],
       },
       {
         heading: "Building around real operations",
         paragraphs: [
           "Access to a capable model is only one part of building useful enterprise AI. The difficult work sits around it: business context, data, permissions, integrations, security and the workflows in which decisions are actually made.",
-          "A model can reason well and still be of limited use without context about the organization in which it is used. We are exploring how systems could take organizational context into account while remaining part of the environments where people already work.",
+          "A model can reason well and still be of limited use without context about the organisation in which it is used. We are exploring how systems could take organisational context into account while remaining part of the environments where people already work.",
           {
-            text: "Orgni is an intelligence layer for everyday organizational work, and an applied environment for our broader research.",
-            links: [{ text: "Orgni", href: "https://orgni.olyxee.com/" }],
+            text: "Orgni is an intelligence layer for everyday organisational work, and an applied environment for our broader research.",
+            links: [{ text: "Orgni", href: "/docs/orgni-finance" }],
           },
-          "Organizational knowledge and activity can be spread across documents, messages, business systems and the knowledge held by employees. Orgni connects organizational knowledge, systems and people so employees and AI agents can access information with more context.",
+          "Organizational knowledge and activity can be spread across documents, messages, business systems and the knowledge held by employees. Orgni connects organisational knowledge, systems and people so employees and AI agents can access information with more context.",
           {
             text: "We are applying the same thinking through Freightics.",
             links: [{ text: "Freightics", href: "https://freightics.olyxee.com/" }],
@@ -160,9 +166,9 @@ export const researchEntries = ([
       {
         heading: "What this means for clients",
         paragraphs: [
-          "Orgni is intended to make organizational knowledge and systems more accessible in the context of everyday work; it is not a claim that Olyxee has solved organizational intelligence.",
-          "Our research asks how systems might coordinate with people and take organizational context into account while respecting human objectives and governance.",
-          "We are exploring how these ideas could support work across organizations. The benefits will depend on the needs, systems and practices of each environment.",
+          "Orgni is intended to make organisational knowledge and systems more accessible in the context of everyday work; it is not a claim that Olyxee has solved organisational intelligence.",
+          "Our research asks how systems might coordinate with people and take organisational context into account while respecting human objectives and governance.",
+          "We are exploring how these ideas could support work across organisations. The benefits will depend on the needs, systems and practices of each environment.",
           "The network also gives our engineers access to technical guidance and training as we continue this work. We will evaluate where Claude is useful and how it might be introduced responsibly in a particular setting.",
         ],
         image: {
@@ -174,7 +180,6 @@ export const researchEntries = ([
       {
         heading: "What membership changes",
         paragraphs: [
-          "Joining the network does not change our product direction. It improves the foundation beneath it.",
           "We want Olyxee to develop deeper technical capability around deploying advanced AI systems in production. That means better training, stronger architecture and more experience with the realities of customer environments.",
           "Our goal is not simply to use Claude. It is to understand how models like Claude can become dependable parts of operational systems, with the right context, controls and infrastructure around them.",
           "The relationship is still at an early stage, and we do not want to overstate it. Membership gives us access to resources and a partner ecosystem that can help us do this work more deliberately.",
@@ -189,10 +194,8 @@ export const researchEntries = ([
       {
         heading: "What comes next",
         paragraphs: [
-          "The next steps are straightforward. We will deepen our technical capability around Claude, pursue Anthropic certifications across the team, continue building Orgni and expand Freightics.",
           "We will use what we learn from real customer deployments to improve the infrastructure underneath both products. Where it makes sense, we will register Claude-powered deployments through the network and build a track record based on systems working in production.",
-          "That evidence matters more to us than demos or AI for its own sake. We want to build infrastructure that becomes part of how work gets done.",
-          "Our mission is to develop the foundations of Organizational Intelligence. Joining Anthropic’s Claude Partner Network gives us another resource as we pursue that long-term research direction.",
+          "Our mission is to develop the foundations of organisational intelligence. Joining Anthropic’s Claude Partner Network gives us another resource as we pursue that long-term research direction.",
         ],
         image: {
           src: "/images/tag-orgni-celebrate.webp",
@@ -212,72 +215,48 @@ export const researchEntries = ([
     year: "2026",
     date: "2026-11-14",
     url: "/research/news/olyxee-wins-best-ai-research-and-innovation-2026",
-    description:
-      "Olyxee has been named winner of Best AI Research and Innovation at the South African AI Awards 2026, recognising its work towards the foundations of intelligent computing.",
+    description: "The 2026 South African AI Awards named Olyxee and AIrSynQ Systems winners in the Best AI Research and Innovation category.",
     coverImage: "/images/research/south-african-ai-awards/olyxee-best-ai-research-innovation-2026.webp",
+    coverAlt: "Olyxee at the 2026 South African AI Awards",
     headline: "Olyxee wins Best AI Research and Innovation",
+    references: [
+      {
+        "title": "2026 winners",
+        "href": "https://southafricanaiawards.co.za/winners/",
+        "publisher": "South African AI Awards",
+        "year": "2026"
+      }
+    ],
     articleSections: [
       {
-        paragraphs: [
-          "Olyxee has been named the winner of Best AI Research and Innovation at the South African AI Awards 2026, held on 13 November at The Galleria in Sandton.",
-          "The recognition marks a significant milestone for the South African artificial intelligence research and technology company as it pursues an ambitious goal: building the foundations for the next generation of intelligent computing.",
-          "While much of the AI industry focuses on developing increasingly capable models and assistants, Olyxee is investigating a deeper challenge: how intelligence can become a reliable, adaptive and continuously evolving capability within the systems organisations depend on.",
-        ],
-      },
-      {
-        heading: "Beyond Artificial Intelligence Assistants",
-        paragraphs: [
-          "Today's AI systems can generate text, analyse information and solve complex problems. However, organisations operate within environments governed by financial rules, operational processes, business policies and accountability requirements.",
-          "Making AI useful in these environments requires more than generating convincing answers. Intelligent systems must be able to understand constraints, perform reliable computations, maintain organisational knowledge and adapt without compromising control.",
-          "This challenge is central to Olyxee's research into Neuro-Symbolic Autonomous Systems, combining neural learning with explicit reasoning, formal rules and verifiable computation.",
-          "Our ambition is to move beyond AI that simply responds to instructions towards computing infrastructure that enables organisations to understand, reason, make decisions and improve their operations over time.",
-        ],
-      },
-      {
-        heading: "Turning Research into Technology",
-        paragraphs: [
-          "Olyxee's work extends beyond theoretical exploration. Through research releases, experimental systems and software development, our multidisciplinary team is investigating how these principles can be translated into practical computing technologies.",
+        "paragraphs": [
           {
-            text: "One example is FinIR, our open-source financial intermediate representation and execution runtime.",
-            links: [{ text: "FinIR", href: "/research/finir" }],
-          },
-          "FinIR addresses a critical challenge in AI-powered financial computing: ensuring that calculations remain deterministic, traceable and consistent rather than relying entirely on AI-generated code.",
-          "By introducing finance-aware types, dependency tracking and incremental computation, FinIR provides a computational foundation for more reliable financial reasoning.",
-          "In a published reproducible synthetic experiment, FinIR reduced recomputations from 6,000 to 3,600, demonstrating a 40% reduction in repeated calculations under the tested conditions.",
+            "text": "The South African AI Awards named Olyxee and AIrSynQ Systems winners in the Best AI Research and Innovation category [1]. The ceremony took place on 13 November 2026 at The Galleria in Sandton.",
+            "links": [
+              {
+                "text": "[1]",
+                "href": "#ref-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Olyxee’s research",
+        "paragraphs": [
+          "Olyxee’s research explores how machine learning, explicit rules and verifiable computation can work together in systems governed by organisational policies and operational constraints.",
           {
-            text: "Beyond research, Olyxee is developing Orgni as a practical entry point for intelligent computing in the workplace, exploring how organisational information, knowledge and operational context can support more useful and accountable AI systems.",
-            links: [{ text: "Orgni", href: "https://orgni.olyxee.com/" }],
+            "text": "FinIR is Olyxee’s open-source financial intermediate representation and execution runtime. Its finance-aware types check how values can be combined, and its dependency graph lets the runtime recalculate affected values when inputs change.",
+            "links": [
+              {
+                "text": "FinIR",
+                "href": "/research/finir"
+              }
+            ]
           },
-          "Together, these efforts represent an emerging research-to-technology pathway: moving scientific ideas into software that can be tested, evaluated and progressively improved.",
-        ],
-      },
-      {
-        heading: "Why This Recognition Matters",
-        paragraphs: [
-          "The Best AI Research and Innovation category recognises technical originality, contributions to AI research, practical applicability, knowledge sharing and responsible research.",
-          "For Olyxee, winning this award recognises the importance of pursuing foundational technological questions while working towards real-world applications.",
-          "Our work begins in the financial sector, where accuracy, traceability and governance are essential. However, the long-term ambition extends across industries.",
-          "We envision a future in which intelligence is not simply a service organisations access, but a computing capability they can develop, retain and continuously advance.",
-          "This is the future of intelligent computing that Olyxee is working to make possible.",
-        ],
-      },
-      {
-        heading: "Built by a Team, Driven by Research",
-        paragraphs: [
-          "This milestone reflects the dedication of Olyxee's multidisciplinary research and engineering team spanning South Africa and South Asia.",
-          "Their work brings together machine learning, software engineering, mathematical reasoning and systems research, with a shared commitment to advancing what intelligent computing can achieve.",
-          "The award represents both recognition of the work undertaken and a responsibility to continue strengthening its scientific foundations.",
-        ],
-      },
-      {
-        heading: "The Work Continues",
-        paragraphs: [
-          "Winning Best AI Research and Innovation is an important achievement, but Olyxee's long-term mission remains unchanged.",
-          "We will continue investing in foundational research, developing experimental technologies and exploring new computing architectures that bring learning, reasoning, autonomy and reliability together.",
-          "“The greatest breakthroughs in AI computing are still ahead of us, and we intend to contribute to the science that makes them possible.”",
-          "Olyxee | Advancing the Foundations of Intelligent Computing",
-        ],
-      },
+          "In FinIR’s published synthetic experiment, a warm cache reduced recomputations from 6,000 to 3,600 across a 1,000-turn workload using a six-node model. The result applies to the tested workload and baseline."
+        ]
+      }
     ],
   },
   {
@@ -290,79 +269,42 @@ export const researchEntries = ([
     year: "2026",
     date: "2026-11-23",
     url: "/research/news/olyxee-and-blackroid-advance-intelligent-computing",
-    description:
-      "Olyxee and Blackroid announce a strategic alignment connecting artificial intelligence research with enterprise service delivery, to advance intelligent computing and translate progress into measurable business impact.",
+    description: "Olyxee and Blackroid announce a strategic alignment between intelligent computing research and enterprise service delivery.",
     coverImage: "/images/research/blackroid/olyxee-blackroid-alignment.webp",
-    deck:
-      "A strategic alignment connecting scientific research with real-world execution.",
+    coverAlt: "Olyxee and Blackroid",
+    deck: "Olyxee will continue its research into intelligent computing. Blackroid will focus on applying relevant advances in enterprise services.",
     articleSections: [
       {
-        paragraphs: [
-          "Today, we are announcing a strategic alignment between Olyxee and Blackroid, bringing together our artificial intelligence research capabilities and enterprise service delivery experience under a shared vision: advancing intelligent computing and translating technological progress into measurable business impact.",
-          "This marks an important step in how we intend to connect scientific discovery, advanced engineering, and commercial execution.",
-        ],
+        "paragraphs": [
+          "Olyxee and Blackroid announced a strategic alignment to connect research in intelligent computing with the design and delivery of enterprise services. The companies will focus on distinct parts of that work."
+        ]
       },
       {
-        heading: "Bringing Together Two Complementary Strengths",
-        paragraphs: [
-          "At Olyxee, we have built a multidisciplinary team of researchers and engineers spanning South Africa and South Asia, united by an ambition to investigate some of the most fundamental unsolved problems in machine intelligence.",
-          "Our work focuses on advancing the mathematical principles and computational architectures that could enable machines to autonomously form knowledge, discover previously unknown principles, and develop generalisable understanding.",
-          "Alongside this research, Blackroid has been working with enterprise clients, gaining practical experience in understanding organisational challenges, engineering business solutions, and delivering technology within real operational environments.",
-          "Through these experiences, we recognised an important opportunity.",
-          { text: "Organisations do not necessarily need more technology to manage. They need complex problems solved, operations executed reliably, and measurable results delivered.", emphasis: true },
-          "At the same time, advances in artificial intelligence create opportunities to fundamentally rethink how business services are delivered.",
-          "Bringing Olyxee and Blackroid together strategically allows us to approach this challenge from both directions: scientific research and real-world execution.",
-        ],
+        "heading": "Research and enterprise delivery",
+        "paragraphs": [
+          "Olyxee’s team in South Africa and South Asia will continue to investigate mathematical reasoning, autonomous knowledge formation, adaptive intelligence and computational architectures.",
+          "Blackroid will focus on enterprise services that combine software infrastructure and specialist expertise. Its initial commercial exploration covers financial services, insurance, healthcare and enterprise technology."
+        ]
       },
       {
-        heading: "From Research to Real-World Impact",
-        paragraphs: [
-          "Under this direction, Olyxee will continue concentrating on the scientific foundations of intelligent computing, including mathematical reasoning, autonomous knowledge formation, adaptive intelligence, and new computational architectures.",
-          "Blackroid will focus on translating technological capabilities into commercial value through AI-native business services and enterprise transformation.",
-          "By combining intelligent software infrastructure with specialist expertise, Blackroid is building a model in which organisations can outsource complex operations and receive completed services rather than simply acquiring software to operate themselves.",
-          "Our initial commercial exploration includes financial services, insurance, healthcare, and enterprise technology, with opportunities extending beyond individual industries and geographical markets.",
-          "As Olyxee's research advances, applicable discoveries may become part of the computational infrastructure supporting Blackroid's services.",
-          "This creates a pathway for scientific progress to inform commercial applications, while the challenges encountered in real business environments can help shape new research questions.",
-        ],
-      },
-      {
-        heading: "One Vision, Distinct Responsibilities",
-        paragraphs: [
-          "This strategic alignment does not change Olyxee's fundamental purpose.",
-          "We remain committed to advancing intelligent computing as a scientific discipline, investigating capabilities beyond conventional software, existing AI applications, and today's dominant computational architectures.",
-          "Blackroid brings a complementary commercial focus, combining technology, specialist expertise, and operational accountability to deliver services that organisations can rely on.",
-          "Together, we aim to establish a stronger connection between the creation of new computing capabilities and their application to meaningful economic and organisational challenges.",
-        ],
-      },
-      {
-        heading: "Looking Ahead",
-        paragraphs: [
-          "We believe the next significant advances in artificial intelligence will require more than increasingly capable models. They will require new approaches to how computational systems acquire knowledge, reason, adapt, and operate.",
-          "Our researchers and engineers are pursuing these questions at Olyxee.",
-          "Through Blackroid, we are establishing a commercial pathway for bringing applicable advances into business operations, informed by enterprise delivery experience and real customer needs.",
-          { text: "This is the direction we are building toward: advancing the science of intelligent computing while creating the infrastructure and expertise to turn its progress into real-world value.", emphasis: true },
-        ],
-      },
-      {
-        heading: "About Olyxee and Blackroid",
-        paragraphs: [
-          "Olyxee is an artificial intelligence research company with a multidisciplinary team spanning South Africa and South Asia. Its research focuses on advancing the foundations of intelligent computing through new mathematical principles, computational architectures, and autonomous knowledge formation.",
-          "Blackroid is an AI-native business services company combining artificial intelligence, software infrastructure, and specialist expertise to solve complex operational challenges and deliver measurable business outcomes.",
-          {
-            text: "Learn more: Olyxee | Blackroid",
-            links: [
-              { text: "Olyxee", href: "https://olyxee.com" },
-              { text: "Blackroid", href: "https://blackroid.com" },
-            ],
-          },
-        ],
-      },
+        "heading": "How operations can inform research",
+        "paragraphs": [
+          "As the research progresses, Blackroid may apply relevant results in the infrastructure that supports its services. Constraints encountered in enterprise operations may in turn inform Olyxee’s research questions."
+        ]
+      }
     ],
   },
 ] satisfies ResearchEntry[]).sort((a, b) => b.date.localeCompare(a.date));
 
-export const researchFilters = ["All entries", "Release", "Publication", "News"] as const;
-export type ResearchFilter = (typeof researchFilters)[number];
+export const publicationCategories = ["Research", "Publications", "Engineering", "Releases", "Company News", "Perspectives"] as const;
+export type PublicationCategory = (typeof publicationCategories)[number];
+
+export function publicationCategory(entry: ResearchEntry): PublicationCategory {
+  if (entry.category === "Release") return "Releases";
+  if (entry.category === "Publication") return "Publications";
+  if (entry.url.startsWith("/stories/")) return "Perspectives";
+  return "Company News";
+}
 
 function paragraphText(paragraph: ArticleParagraph) {
   return typeof paragraph === "string" ? paragraph : paragraph.text;

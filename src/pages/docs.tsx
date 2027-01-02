@@ -1,5 +1,6 @@
 import { useState, useEffect, FC } from "react";
 import { useRouter } from "next/router";
+import Image from "next/image";
 import Link from "next/link";
 import SEO from "../components/SEO";
 import DocsLayout from "../layouts/DocsLayout";
@@ -141,15 +142,17 @@ export default Docs;
 
 
 function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => void }) {
-  const products = productDocuments.map(({ title, description, slug }) => ({
+  const products = productDocuments.map(({ title, description, slug, thumbnail }) => ({
     title,
     description,
     href: "/docs/" + slug,
+    thumbnail,
   }));
   const solutions = [{
     title: "FinIR",
     description: "A financial intermediate representation for deterministic, auditable computation.",
     href: "/research/finir",
+    thumbnail: "/images/gradient-abstract-blue.webp",
   }];
 
   const resources = [
@@ -161,10 +164,13 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
     { label: "Changelog", tab: "api", page: "changelog" },
   ];
 
-  const renderRow = ({ title, description, href }: { title: string; description: string; href: string }) => (
+  const renderRow = ({ title, description, href, thumbnail }: { title: string; description: string; href: string; thumbnail: string }) => (
     <li key={href}>
-      <Link href={href} className="group flex items-center justify-between gap-4 py-4">
-        <div className="min-w-0">
+      <Link href={href} className="group flex items-center gap-4 py-4">
+        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md bg-neutral-50">
+          <Image src={thumbnail} alt="" fill sizes="44px" className="object-cover" />
+        </div>
+        <div className="min-w-0 flex-1">
           <h3 className="font-medium text-neutral-950">{title}</h3>
           <p className="mt-1 text-sm leading-relaxed text-neutral-600">{description}</p>
         </div>
@@ -188,7 +194,7 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
       {/* Access notice */}
       <p className="mb-14 text-[14px] text-neutral-500 leading-relaxed">
         Some API documentation is private or limited to approved enterprise partners.{" "}
-        <a href="/contact" className="text-neutral-900 underline underline-offset-2 decoration-neutral-300 hover:decoration-neutral-900">
+        <a href="/contact" className="font-medium text-neutral-900 hover:text-neutral-600">
           Contact us
         </a>{" "}
         to request access.
@@ -199,7 +205,7 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
         <h2 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-3">
           Products
         </h2>
-        <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+        <ul>
           {products.map(renderRow)}
         </ul>
       </section>
@@ -209,7 +215,7 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
         <h2 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-3">
           Solutions
         </h2>
-        <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+        <ul>
           {solutions.map(renderRow)}
         </ul>
       </section>
@@ -219,9 +225,9 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
         <h2 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-3">
           Technical resources
         </h2>
-        <ul className="border-t border-neutral-100">
+        <ul>
           {resources.map((link) => (
-            <li key={link.page} className="border-b border-neutral-100 last:border-b-0">
+            <li key={link.page}>
               <button
                 type="button"
                 onClick={() => onNavigate(link.tab, link.page)}
@@ -236,7 +242,7 @@ function DocsHome({ onNavigate }: { onNavigate: (tab: string, page: string) => v
       </section>
 
       {/* Footer note */}
-      <div className="border-t border-neutral-100 pt-8">
+      <div className="pt-4">
         <p className="text-[12px] text-neutral-400 leading-relaxed">
           Olyxee is researching the foundations of intelligent computing. Documentation, schemas, and APIs are continuously evolving; some surfaces are intentionally gated while they stabilize for production use.
         </p>
@@ -264,12 +270,12 @@ function EarlyAccessGate() {
         </a>
         <a
           href="/platform/login"
-          className="inline-flex items-center justify-center px-5 py-2.5 text-neutral-900 border border-neutral-200 rounded-full text-[14px] font-medium hover:bg-neutral-50 transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2.5 text-neutral-900 rounded-full text-[14px] font-medium hover:bg-neutral-50 transition-colors"
         >
           Sign in
         </a>
       </div>
-      <div className="border-t border-neutral-100 pt-8">
+      <div className="pt-4">
         <h3 className="text-[13px] font-semibold text-neutral-900 uppercase tracking-wider mb-4">
           Product resources
         </h3>

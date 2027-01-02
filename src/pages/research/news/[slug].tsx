@@ -1,7 +1,7 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { PublicationFooter, PublicationHeader, PublicationReferences } from "../../../components/publication";
 import SEO from "../../../components/SEO";
 import Header from "../../../components/header";
 import Footer from "../../../components/footer";
@@ -9,6 +9,7 @@ import {
   getEntrySlug,
   getReadingTime,
   researchEntries,
+  publicationCategory,
   type ArticleParagraph,
   type ResearchEntry,
 } from "../../../lib/research-content";
@@ -69,6 +70,8 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
   const image = `https://olyxee.com${entry.coverImage ?? "/og-image.jpg"}`;
   const readingTime = getReadingTime(entry);
   const headline = entry.headline ?? entry.title;
+  const related = researchEntries.filter((item) => item.url !== entry.url && item.url.startsWith("/research/")).slice(0, 3);
+  let figureNumber = 0;
 
   return (
     <div className="min-h-screen bg-white text-[#1d1d1f]">
@@ -82,6 +85,7 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
         ogTitle={entry.title}
         ogDescription={description}
         publishedTime={entry.date}
+        modifiedTime={entry.revised}
         authors={[entry.authors]}
         jsonLd={{
           "@context": "https://schema.org",
@@ -90,6 +94,7 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
           description,
           image: [image],
           datePublished: entry.date,
+          dateModified: entry.revised,
           author: { "@type": "Organization", name: entry.authors },
           publisher: {
             "@type": "Organization",
@@ -104,44 +109,20 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
       <main>
         <article className="px-5 pb-24 pt-28 sm:px-8 sm:pb-32 sm:pt-36">
           <div className="mx-auto max-w-[920px]">
-            <Link
-              href="/research#archive"
-              className="inline-flex text-[13px] font-medium text-[#86868b] transition-colors hover:text-[#1d1d1f]"
-            >
-              ← News / All entries
-            </Link>
-            <header className="mt-12 max-w-[760px]">
-              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#86868b]">{entry.category}</p>
-              <h1
-                className={`mt-5 font-semibold text-balance text-[#1d1d1f] ${
-                  headline.length > 60
-                    ? "text-[1.85rem] leading-[1.15] tracking-[-0.03em] sm:text-[2.6rem]"
-                    : headline.length > 30
-                    ? "text-[2.1rem] leading-[1.1] tracking-[-0.035em] sm:text-[3.25rem]"
-                    : "text-[2.75rem] leading-[1.04] tracking-[-0.045em] sm:text-[4.5rem]"
-                }`}
-              >
-                {headline}
-              </h1>
-              {entry.deck && (
-                <p className="mt-7 max-w-[700px] text-[19px] leading-[1.6] text-[#6e6e73] sm:text-[22px]">
-                  {entry.deck}
-                </p>
-              )}
-              <div className="mt-7 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-[#6e6e73]">
-                <span>{entry.authors}</span>
-                <span aria-hidden>·</span>
-                <time dateTime={entry.date}>{entry.month} {entry.year}</time>
-                <span aria-hidden>·</span>
-                <span>{readingTime} min read</span>
-              </div>
-            </header>
+            <PublicationHeader
+              category={publicationCategory(entry)}
+              title={headline}
+              subtitle={entry.deck}
+              date={entry.date}
+              revised={entry.revised}
+              byline={<>{entry.authors} · {readingTime} min read</>}
+            />
 
             {entry.coverImage && (
               <figure className="mt-12 sm:mt-14">
                 <Image
                   src={entry.coverImage}
-                  alt={entry.title}
+                  alt={entry.coverAlt ?? entry.title}
                   width={1672}
                   height={941}
                   priority
@@ -150,7 +131,7 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
               </figure>
             )}
 
-            <div className="mx-auto mt-14 max-w-[680px] border-t border-[#dedee3] pt-12 sm:mt-16 sm:pt-14">
+            <div className="mx-auto mt-14 max-w-[760px] sm:mt-16">
               {entry.articleSections?.map((section, sectionIndex) => (
                 <section
                   key={`${section.heading ?? "introduction"}-${sectionIndex}`}
@@ -196,7 +177,7 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
                     </blockquote>
                   )}
                   {section.image && (
-                    <figure className="my-12 sm:my-14 lg:-ml-[80px] lg:w-[840px]">
+                    <figure className="my-12 sm:my-14">
                       <Image
                         src={section.image.src}
                         alt={section.image.alt}
@@ -206,13 +187,15 @@ export default function NewsArticle({ entry }: InferGetStaticPropsType<typeof ge
                       />
                       {section.image.caption && (
                         <figcaption className="mt-3 text-[12px] leading-5 text-[#86868b]">
-                          {section.image.caption}
+                          Figure {++figureNumber}. {section.image.caption}
                         </figcaption>
                       )}
                     </figure>
                   )}
                 </section>
               ))}
+              {entry.references?.length ? <PublicationReferences references={entry.references} /> : null}
+              <PublicationFooter path={entry.url} title={headline} related={related.map((item) => ({ href: item.url, title: item.title }))} />
             </div>
           </div>
         </article>

@@ -1,4 +1,5 @@
 import { FC, useState } from "react";
+import { PublicationFooter } from "../components/publication";
 import SEO from "../components/SEO";
 import Header from "../components/header";
 import Footer from "../components/footer";
@@ -11,29 +12,29 @@ const categories = ["All", "Product", "Engineering", "Research", "Company"];
 const posts = [
   {
     slug: "introducing-ordo",
-    title: "Introducing Orgni: An Intelligence Layer for Everyday Organizational Work",
+    title: "Introducing Orgni: An Intelligence Layer for Everyday Organisational Work",
     category: "Product",
     date: "Mar 28, 2026",
     readTime: "6 min",
-    excerpt: "Orgni connects organizational knowledge, systems and people so employees and AI agents can access information with more context for everyday work.",
+    excerpt: "Orgni connects organisational knowledge, systems and people so employees and AI agents can access information with more context for everyday work.",
     featured: true,
     gradient: "from-indigo-500 via-purple-500 to-pink-500",
     content: [
       {
         heading: "The problem we set out to solve",
-        body: `Organizational work depends on information spread across systems, documents and people. Employees need context to understand how work gets done and where to find the information relevant to a task.\n\nAs organizations adopt more AI tools, that context matters for agents as well as people. A model may be capable of a task, but the surrounding organizational knowledge, systems and processes shape how that task fits into real work.\n\nThis is part of the larger question Olyxee is researching: how might intelligence become a more integrated part of the organization itself?`,
+        body: `Organisational work depends on information spread across systems, documents and people. Employees need context to understand how work gets done and where to find the information relevant to a task.\n\nAs organisations adopt more AI tools, that context matters for agents as well as people. A model may be capable of a task, but the surrounding organisational knowledge, systems and processes shape how that task fits into real work.\n\nThis is part of the larger question Olyxee is researching: how might intelligence become a more integrated part of the organisation itself?`,
       },
       {
         heading: "What Orgni does",
-        body: `Orgni is an intelligence layer for everyday organizational work. It connects organizational knowledge, systems and people so employees and AI agents can access information with more context.\n\nOrgni is also an applied environment for Olyxee's broader research into intelligent computing: a place to learn from how information and work come together inside real organizations.\n\nEmployees can interact with Orgni through familiar workplace environments such as Microsoft Teams, rather than constantly switching between systems.`,
+        body: `Orgni is an intelligence layer for everyday organisational work. It connects organisational knowledge, systems and people so employees and AI agents can access information with more context.\n\nOrgni is also an applied environment for Olyxee's broader research into intelligent computing: a place to learn from how information and work come together inside real organisations.\n\nEmployees can interact with Orgni through familiar workplace environments such as Microsoft Teams, rather than constantly switching between systems.`,
       },
       {
         heading: "Why context-first matters",
-        body: `People and AI agents need relevant organizational context to understand work. When information is fragmented across systems, finding that context can take effort and coordination.\n\nWe believe connecting knowledge, systems and people is an important step toward more intelligent organizational work. It is one practical part of a much longer research direction—not a claim that an organization can already run or redesign itself autonomously.`,
+        body: `People and AI agents need relevant organisational context to understand work. When information is fragmented across systems, finding that context can take effort and coordination.\n\nWe believe connecting knowledge, systems and people is an important step toward more intelligent organisational work. It is one practical part of a much longer research direction—not a claim that an organisation can already run or redesign itself autonomously.`,
       },
       {
         heading: "What's next",
-        body: `Orgni is one of Olyxee's primary products and an applied environment for our research. We are continuing to explore how organizational context can help people and AI agents understand work and coordinate across systems.\n\nThe long-term research goal is larger than any one product: to understand whether organizations themselves can learn, adapt and improve over time. That remains an open challenge.`,
+        body: `Orgni is one of Olyxee's primary products and an applied environment for our research. We are continuing to explore how organisational context can help people and AI agents understand work and coordinate across systems.\n\nThe long-term research goal is larger than any one product: to understand whether organisations themselves can learn, adapt and improve over time. That remains an open challenge.`,
       },
     ],
   },
@@ -73,7 +74,7 @@ const posts = [
     category: "Company",
     date: "Feb 28, 2026",
     readTime: "5 min",
-    excerpt: "A look at the question that motivates Olyxee's research into Organizational Intelligence.",
+    excerpt: "A look at the question that motivates Olyxee's research into Organisational Intelligence.",
     featured: false,
     gradient: "from-rose-500 via-pink-500 to-fuchsia-500",
   },
@@ -83,7 +84,7 @@ const posts = [
     category: "Product",
     date: "Feb 18, 2026",
     readTime: "7 min",
-    excerpt: "How shared organizational context can help people and AI agents understand changing work.",
+    excerpt: "How shared organisational context can help people and AI agents understand changing work.",
     featured: false,
     gradient: "from-violet-500 via-purple-500 to-indigo-500",
   },
@@ -134,15 +135,15 @@ const Blog: FC = () => {
     <div className="min-h-screen bg-white text-neutral-900 relative">
       <SEO
         title="Blog"
-        description="Research and product writing from Olyxee on intelligent computing, adaptive systems and the technology used in organizational work."
+        description="Research and product writing from Olyxee on intelligent computing, adaptive systems and the technology used in organisational work."
         path="/blog"
-        keywords={["Olyxee blog", "Organizational Intelligence", "adaptive organizations", "human-AI coordination", "Orgni"]}
+        keywords={["Olyxee blog", "Organisational Intelligence", "adaptive organisations", "human-AI coordination", "Orgni"]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Blog",
           name: "Olyxee Blog",
           url: "https://olyxee.com/blog",
-          description: "Research and product writing from Olyxee on intelligent computing, adaptive systems and the technology used in organizational work.",
+          description: "Research and product writing from Olyxee on intelligent computing, adaptive systems and the technology used in organisational work.",
           inLanguage: "en",
           publisher: {
             "@type": "Organization",
@@ -150,12 +151,12 @@ const Blog: FC = () => {
             url: "https://olyxee.com",
             logo: { "@type": "ImageObject", url: "https://olyxee.com/Logo/Olyxee_Logo.png" },
           },
-          blogPost: posts.map((post) => ({
+          blogPost: posts.filter((post) => post.content).map((post) => ({
             "@type": "BlogPosting",
             headline: post.title,
             description: post.excerpt,
-            url: `https://olyxee.com/blog/${post.slug}`,
-            datePublished: post.date,
+            url: `https://olyxee.com/blog#${post.slug}`,
+            datePublished: "2026-03-28",
             articleSection: post.category,
             author: { "@type": "Organization", name: "Olyxee", url: "https://olyxee.com" },
             publisher: {
@@ -196,7 +197,7 @@ const Blog: FC = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-lg text-neutral-500 leading-relaxed max-w-2xl font-normal"
           >
-            Research and product writing on intelligent computing, adaptive systems and the future of organizational work.
+            Research and product writing on intelligent computing, adaptive systems and the future of organisational work.
           </motion.p>
         </div>
       </section>
@@ -236,7 +237,7 @@ const Blog: FC = () => {
               </div>
             </div>
 
-            <div className="max-w-3xl">
+            <div id={featuredPost.slug} className="max-w-3xl scroll-mt-28">
               <p className="text-lg text-neutral-600 leading-relaxed font-normal mb-8">
                 {featuredPost.excerpt}
               </p>
@@ -246,7 +247,7 @@ const Blog: FC = () => {
                   <div key={section.heading} className="mb-10">
                     <h3 className="text-xl font-semibold text-neutral-900 mb-4 tracking-tight">{section.heading}</h3>
                     {section.body.split("\n\n").map((para, i) => (
-                      <p key={i} className="text-neutral-500 leading-[1.85] mb-4 text-[15px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
+                      <p key={i} className="text-neutral-700 leading-[1.75] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
                     ))}
                   </div>
                 ))}
@@ -281,23 +282,12 @@ const Blog: FC = () => {
                         <div key={section.heading} className="mb-10">
                           <h3 className="text-xl font-semibold text-neutral-900 mb-4 tracking-tight">{section.heading}</h3>
                           {section.body.split("\n\n").map((para, i) => (
-                            <p key={i} className="text-neutral-500 leading-[1.85] mb-4 text-[15px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
+                            <p key={i} className="text-neutral-700 leading-[1.75] mb-4 text-[17px] font-normal" dangerouslySetInnerHTML={{ __html: para.replace(/\*\*(.*?)\*\*/g, '<strong class="text-neutral-700 font-medium">$1</strong>') }} />
                           ))}
                         </div>
                       ))}
 
-                      <div className="flex items-center gap-4 pt-6 border-t border-neutral-100">
-                        <a
-                          href="https://orgni.olyxee.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-900 text-white text-sm font-medium rounded-full hover:bg-black transition-colors"
-                        >
-                          Try Orgni
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </a>
-                        <span className="text-xs text-neutral-400">Applied research environment</span>
-                      </div>
+                      <PublicationFooter path={"/blog#" + featuredPost.slug} title={featuredPost.title} related={[{ href: "/docs/orgni-finance", title: "Orgni finance documentation" }]} />
                     </motion.div>
                   )}
                 </AnimatePresence>

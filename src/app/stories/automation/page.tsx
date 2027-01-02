@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { PublicationFooter, PublicationHeader } from "@/components/publication";
 
 export default function AutomationStory() {
   return (
@@ -16,32 +17,9 @@ export default function AutomationStory() {
       <main className="pt-28 sm:pt-36 pb-24 sm:pb-32">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-neutral-900 transition-colors mb-10"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to stories
-            </Link>
-
-            <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-4">
-              Automation
-            </p>
-
-            <h1 className="font-serif text-3xl sm:text-5xl text-neutral-900 tracking-tight leading-[1.08] mb-8">
-              A supplier process that understands its own rules.
-            </h1>
-
-            <div className="flex items-center gap-4 text-sm text-neutral-400 font-normal mb-12 pb-10 border-b border-neutral-100">
-              <span>Multi-entity operations company</span>
-              <span className="w-1 h-1 rounded-full bg-neutral-300" />
-              <span>March 2026</span>
-            </div>
-          </motion.div>
+          <div className="mb-10">
+            <PublicationHeader category="Perspectives" title="A supplier process that understands its own rules" date="2026-03" byline="Multi-entity operations company" />
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -143,6 +121,9 @@ export default function AutomationStory() {
               Start a conversation <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </motion.div>
+        </div>
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <PublicationFooter path="/stories/automation" title="A supplier process that understands its own rules" related={[{ href: "/stories", title: "Olyxee stories" }]} />
         </div>
       </main>
 

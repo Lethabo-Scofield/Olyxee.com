@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next'
 import { paidRoles } from '../lib/careers-roles'
 
+import { researchEntries } from '../lib/research-content'
+
 const baseUrl = 'https://olyxee.com'
 
 type ChangeFreq = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
@@ -60,8 +62,15 @@ const careerRolePages: Entry[] = paidRoles.map((role) => ({
   lastModified: CONTENT_DATE,
 }))
 
+const newsPages: Entry[] = researchEntries.filter(({ url }) => url.startsWith('/research/news/')).map(({ url, date }) => ({
+  path: url,
+  priority: 0.7,
+  changeFrequency: 'monthly',
+  lastModified: date,
+}))
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...pages, ...careerRolePages].map(
+  return [...pages, ...careerRolePages, ...newsPages].map(
     ({ path, priority, changeFrequency, lastModified }) => ({
       url: `${baseUrl}${path}`,
       lastModified: new Date(lastModified),
